@@ -51,6 +51,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN" className={`${bagnard.variable} ${cooper.variable} ${cooperMedium.variable}`} suppressHydrationWarning>
       <head>
+        {/* Google tag (GTM-MTC5PP9S) */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MTC5PP9S" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
+          }}
+        />
         {/* Enables scroll reveals before first paint. Without JS, all content stays visible. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
