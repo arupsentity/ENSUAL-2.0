@@ -51,17 +51,29 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN" className={`${bagnard.variable} ${cooper.variable} ${cooperMedium.variable}`} suppressHydrationWarning>
       <head>
-        {/* Google tag (GTM-MTC5PP9S) */}
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MTC5PP9S" />
+        {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MTC5PP9S');`,
           }}
         />
         {/* Enables scroll reveals before first paint. Without JS, all content stays visible. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-MTC5PP9S"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <JsonLd data={ORG_LD} />
         <JsonLd data={WEBSITE_LD} />
         <ToneProvider>
