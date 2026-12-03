@@ -27,7 +27,7 @@ npm test                     # planner calculation tests
 npm run typecheck
 ```
 
-Without email settings, `/api/contact` and `/api/plan` return 503 and the form shows an honest error with direct contact details. It never shows a false success. Without Turnstile keys, the widget is hidden and verification is skipped.
+Without email settings, `/api/contact` and `/api/plan` return 503 and the form shows an honest error with direct contact details. It never shows a false success. Local development may run without Turnstile keys, but production form submissions fail closed until both `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are configured. Set both in Hostinger's Node.js app environment before deploying.
 
 ## Environment variables
 
