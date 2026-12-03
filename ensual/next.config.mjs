@@ -3,12 +3,12 @@ const isDev = process.env.NODE_ENV !== 'production'
 
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://images.unsplash.com",
+  "img-src 'self' data: blob: https://images.unsplash.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com",
   "font-src 'self'",
-  `connect-src 'self' https://challenges.cloudflare.com${isDev ? ' ws:' : ''}`,
-  'frame-src https://challenges.cloudflare.com',
+  `connect-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com${isDev ? ' ws:' : ''}`,
+  'frame-src https://challenges.cloudflare.com https://www.googletagmanager.com',
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
