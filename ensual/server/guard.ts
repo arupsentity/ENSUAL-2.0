@@ -62,8 +62,8 @@ export const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&
 
 /**
  * Verifies a Cloudflare Turnstile token with Cloudflare's siteverify API.
- * Enforced only when TURNSTILE_SECRET_KEY is set, so local development works
- * without keys. In production the secret must be configured.
+ * Local development may run without keys. Production fails closed unless the
+ * secret is configured, so a missing deployment setting cannot disable bot checks.
  */
 export function turnstileEnabled() {
   return Boolean(process.env.TURNSTILE_SECRET_KEY)
