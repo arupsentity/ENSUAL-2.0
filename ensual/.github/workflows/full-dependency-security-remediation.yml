@@ -1,0 +1,49 @@
+name: Full dependency security remediation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [security/full-dependency-remediation-dec-2026]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dependency-security-remediation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Regenerate lockfile and apply compatible security patches
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm audit fix --package-lock-only --ignore-scripts --no-fund
+      - name: Commit regenerated lockfile
+        run: |
+          if ! git diff --quiet -- package-lock.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            git commit -m "chore(security): regenerate patched npm lockfile"
+            git pull --rebase origin "${GITHUB_HEAD_REF:-${GITHUB_REF_NAME}}"
+            git push
+          fi
+      - name: Clean install
+        run: npm ci
+      - name: Audit dependencies
+        run: npm audit --audit-level=low
+      - name: Type check
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
