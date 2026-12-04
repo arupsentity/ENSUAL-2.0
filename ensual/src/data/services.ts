@@ -497,7 +497,7 @@ export const SERVICES: Service[] = [
       { title: 'Harvest', text: 'Search terms moved to exact campaigns.' },
       { title: 'Expand', text: 'Display and video once search is efficient.' },
     ],
-    platforms: ['amazon', 'flipkart', 'walmart'],
+    platforms: ['amazon', 'flipkart', 'myntra', 'meesho'],
     related: ['orovia-home', 'veyra-electronics'],
     seo: 'Retail media advertising on Amazon Ads, Flipkart Ads and Walmart Connect. Sponsored Products, Sponsored Brands and retail media measurement.',
   },
