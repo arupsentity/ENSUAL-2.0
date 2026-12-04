@@ -60,6 +60,12 @@ const config = {
         ],
       },
       {
+        source: '/homepage.md',
+        headers: [
+          { key: 'Content-Type', value: 'text/markdown; charset=utf-8' },
+        ],
+      },
+      {
         source: '/api/:path*',
         headers: [
           { key: 'Cache-Control', value: 'no-store' },
