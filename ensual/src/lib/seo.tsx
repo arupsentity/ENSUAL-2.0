@@ -45,6 +45,13 @@ export const ORG_LD = {
   founder: { '@type': 'Person', name: SITE.founder, jobTitle: 'Founder and CMO' },
   email: SITE.email,
   telephone: SITE.phone,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.address.locality,
+    addressRegion: SITE.address.region,
+    postalCode: SITE.address.postalCode,
+    addressCountry: SITE.address.country,
+  },
   areaServed: SITE.markets.map((name) => ({ '@type': 'Country', name })),
   knowsAbout: ['Growth marketing', 'Performance marketing', 'Search engine optimisation', 'Marketplace management', 'Quick commerce', 'Retail media', 'Conversion rate optimisation', 'Marketing measurement'],
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, areaServed: ['IN', 'AE'], availableLanguage: ['English', 'Hindi'] },
