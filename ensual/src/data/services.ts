@@ -109,7 +109,7 @@ export const SERVICES: Service[] = [
       { title: 'Launch', text: 'Rebuilt structures with test plans and decision rules.' },
       { title: 'Compound', text: 'Weekly reallocation and monthly strategic review.' },
     ],
-    platforms: ['google', 'meta', 'youtube', 'microsoft', 'linkedin', 'tiktok', 'pinterest', 'snapchat', 'x', 'reddit', 'amazon', 'flipkart', 'walmart', 'programmatic', 'apple', 'spotify'],
+    platforms: ['google', 'meta', 'youtube', 'microsoft', 'linkedin', 'tiktok', 'pinterest', 'snapchat', 'x', 'reddit', 'amazon', 'flipkart', 'apple', 'spotify'],
     related: ['aurevia-living', 'morrow-collective', 'veyra-electronics'],
     seo: 'Full funnel performance marketing across Google, Meta, YouTube, LinkedIn, retail media and programmatic, managed against commercial outcomes.',
   },
