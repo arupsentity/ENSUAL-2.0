@@ -9,6 +9,7 @@ import { RevealObserver } from '../components/ui/RevealObserver'
 import { DisableContextMenu } from '../components/ui/DisableContextMenu'
 import { JsonLd, ORG_LD, WEBSITE_LD } from '../lib/seo'
 import { SITE } from '../data/site'
+import { WebMcpTools } from '../components/seo/WebMcpTools'
 
 const bagnard = localFont({
   src: '../fonts/Bagnard-Regular.woff2',
@@ -77,6 +78,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
         <JsonLd data={ORG_LD} />
         <JsonLd data={WEBSITE_LD} />
+        <WebMcpTools />
         <ToneProvider>
           <Header />
           <main id="main">{children}</main>
