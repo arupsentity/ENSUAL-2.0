@@ -163,7 +163,7 @@ export const SERVICES: Service[] = [
       { title: 'Activate', text: 'Content, pricing and advertising launched together.' },
       { title: 'Scale', text: 'Expand terms and SKUs as organic rank compounds.' },
     ],
-    platforms: ['amazon', 'flipkart', 'myntra', 'meesho', 'walmart'],
+    platforms: ['amazon', 'flipkart', 'myntra', 'meesho'],
     related: ['orovia-home', 'forme-studio', 'veyra-electronics'],
     seo: 'E-commerce marketplace management for Amazon, Flipkart, Myntra, Meesho and Walmart. Listings, catalogue, pricing, advertising and analytics.',
   },
