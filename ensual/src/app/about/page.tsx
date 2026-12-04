@@ -3,8 +3,8 @@ import { JsonLd, breadcrumb, pageMeta } from '../../lib/seo'
 import { SITE } from '../../data/site'
 
 export const metadata = pageMeta({
-  title: 'About Ensual and Founder Arup Mukherjee',
-  description: 'How Ensual approaches commercial growth, and the experience of founder and CMO Arup Mukherjee across performance marketing, SaaS, D2C and e-commerce.',
+  title: 'About Ensual | Growth and Performance Marketing Agency',
+  description: 'Learn how Ensual helps businesses grow through performance marketing, paid media, SEO, marketplaces and commercial growth strategies across India and the UAE.',
   path: '/about',
 })
 
