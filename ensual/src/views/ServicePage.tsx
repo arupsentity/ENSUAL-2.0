@@ -183,7 +183,11 @@ export default function ServicePage({ s }: { s: Service }) {
             <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-5">
               {s.platforms.map((p) => (
                 <li key={p}>
-                  <PlatformMark id={p} className="h-6 w-6" showName />
+                  {s.slug === 'marketplace-management' ? (
+                    <span className="text-[1rem] text-ink/80">{p.charAt(0).toUpperCase() + p.slice(1)}</span>
+                  ) : (
+                    <PlatformMark id={p} className="h-6 w-6" showName />
+                  )}
                 </li>
               ))}
             </ul>
