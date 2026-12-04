@@ -1,0 +1,27 @@
+# Ensual
+
+> A Top 1% Growth Agency. Commercial Growth with Right Performance.
+
+Ensual is a growth agency for brands in India, the UAE and the Middle East. It works across paid media, search, marketplaces, quick commerce, website development and AI agents and automation.
+
+## Primary pages
+
+- [Homepage](https://ensual.in/): Agency overview and positioning.
+- [Services](https://ensual.in/services): Growth services and capabilities.
+- [About](https://ensual.in/about): About the agency.
+- [Contact](https://ensual.in/contact): Growth enquiry form and contact details.
+- [Smart Media Planner](https://ensual.in/media-planner): Interactive tool for building an indicative media plan.
+
+## Contact details
+
+- Email: connect@ensual.in
+- Phone: +91 8758715009
+- Location: Surat, Gujarat 395009, India
+
+## Content usage
+
+Public pages may be indexed for search. AI model training is not permitted, as declared in the site's robots.txt Content-Signal directive.
+
+## Preferred format
+
+When requesting the homepage with an Accept: text/markdown header, the site returns a Markdown representation. A static copy is also available at https://ensual.in/homepage.md.
