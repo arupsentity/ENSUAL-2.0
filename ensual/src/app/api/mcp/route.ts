@@ -70,7 +70,7 @@ export async function POST(request: Request) {
   }
 
   // JSON-RPC notifications do not receive a response body.
-  if (!('id' in body)) return new Response(null, { status: 202 })
+  if (!('id' in body)) return new Response(null, { status: 202, headers: { 'Access-Control-Allow-Origin': '*' } })
 
   if (method === 'initialize') {
     return jsonRpc(id, {
