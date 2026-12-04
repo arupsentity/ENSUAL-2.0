@@ -5,6 +5,7 @@ import { LinkButton } from '../components/ui/Button'
 import { FaqList } from '../components/ui/Faq'
 import { CtaBand } from '../components/ui/Cta'
 import { PlatformMark } from '../components/ui/PlatformMark'
+import { PLATFORMS } from '../data/platforms'
 import { ServiceModule } from '../components/services/ServiceModule'
 import { DarkHeader } from '../components/layout/tone'
 
@@ -183,8 +184,8 @@ export default function ServicePage({ s }: { s: Service }) {
             <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-5">
               {s.platforms.map((p) => (
                 <li key={p}>
-                  {['marketplace-management', 'quick-commerce', 'retail-media'].includes(s.slug) ? (
-                    <span className="text-[1rem] text-ink/80">{p.charAt(0).toUpperCase() + p.slice(1)}</span>
+                  {['marketplace-management', 'quick-commerce', 'retail-media', 'performance-marketing'].includes(s.slug) ? (
+                    <span className="text-[1rem] text-ink/80">{PLATFORMS[p]?.name ?? p.charAt(0).toUpperCase() + p.slice(1)}</span>
                   ) : (
                     <PlatformMark id={p} className="h-6 w-6" showName />
                   )}
