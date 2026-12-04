@@ -10,6 +10,12 @@ export const SITE = {
   phone: '+91 8758715009',
   phoneHref: 'tel:+918758715009',
   email: 'connect@ensual.in',
+  address: {
+    locality: 'Surat',
+    region: 'Gujarat',
+    postalCode: '395009',
+    country: 'IN',
+  },
   blog: 'https://blog.ensual.in/',
   markets: ['India', 'United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Oman', 'Bahrain', 'Kuwait'],
   /** Only profiles set through NEXT_PUBLIC_SOCIAL_* are shown. No placeholder URLs. */
