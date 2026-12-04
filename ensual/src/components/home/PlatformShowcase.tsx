@@ -72,7 +72,6 @@ export function PlatformShowcase() {
             {g.items.map((m, i) => (
               <li key={m.id} data-reveal-css style={{ transitionDelay: `${i * 70}ms` }}>
                 <div className="platform-tile group h-full" style={m.tileBg ? { background: m.tileBg } : undefined}>
-                  <Logo m={m} />
                   <p className="text-center font-mono text-[0.95rem] text-ink">{m.name}</p>
                   <p className="text-center text-[0.8rem] leading-snug text-ink/60">{m.use}</p>
                 </div>
