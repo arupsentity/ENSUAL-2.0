@@ -19,6 +19,9 @@ const PRINCIPLES = [
   { title: 'Honest reporting', text: 'We report what is not working as clearly as what is, and we do not promise results we cannot control.' },
 ]
 
+// Set to true to restore the About-page team and founder sections.
+const SHOW_LEADERSHIP_AND_FOUNDER = false
+
 const FOUNDER_AREAS = ['Marketing strategy', 'Performance marketing', 'SaaS', 'Technology', 'D2C', 'E-commerce', 'Product-based businesses', 'Commercial growth', 'Digital acquisition', 'Marketing operations']
 
 
@@ -80,6 +83,8 @@ export default function About() {
         </div>
       </section>
 
+      {/* Temporarily hidden. Set SHOW_LEADERSHIP_AND_FOUNDER to true to restore the team and founder sections. */}
+      {SHOW_LEADERSHIP_AND_FOUNDER && (
       <section className="section dark-surface on-dark" id="leadership" aria-labelledby="leadership-title">
         <div className="container-x">
           <h2 id="leadership-title" className="max-w-3xl text-h2" data-reveal-css>
@@ -124,6 +129,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      )}
 
       <CtaBand title="Talk to the people who will do the work." text="Every enquiry is reviewed by our leadership team. Tell us what you are trying to fix." />
     </>
