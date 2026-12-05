@@ -10,6 +10,9 @@ import { HeroSignal } from '../components/home/HeroSignal'
 import { ProblemExplorer } from '../components/home/ProblemExplorer'
 import { PlatformShowcase } from '../components/home/PlatformShowcase'
 
+// Set to true to restore the homepage founder card.
+const SHOW_HOME_FOUNDER = false
+
 const PLANNER_STEPS = [
   { title: 'Your business', text: 'Category, market and what you sell.' },
   { title: 'Your objective', text: 'Sales, leads, app installs or awareness.' },
@@ -243,6 +246,8 @@ export default function Home() {
               </LinkButton>
             </div>
           </div>
+          {/* Temporarily hidden. Set SHOW_HOME_FOUNDER to true to restore this founder card. */}
+          {SHOW_HOME_FOUNDER && (
           <aside className="bg-ink p-8 text-cream md:p-10 lg:col-span-4 lg:col-start-9" aria-label="Founder">
             <p className="text-sm text-cream/55">Founder and CMO</p>
             <p className="mt-6 font-heading text-[2.4rem] leading-none">Arup Mukherjee</p>
@@ -251,6 +256,7 @@ export default function Home() {
               Read the founder profile <ArrowUpRight aria-hidden size={16} />
             </Link>
           </aside>
+          )}
         </div>
       </section>
 
