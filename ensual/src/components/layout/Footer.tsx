@@ -109,11 +109,13 @@ export function Footer() {
                 Cookies
               </Link>
             </li>
+            {/* Temporarily hidden. Restore this block when Brand Assets should be live again.
             <li>
               <Link to="/brand" className="link-underline hover:text-cream">
                 Brand Assets
               </Link>
             </li>
+            */}
             <li>
               <a href="https://wpthemes.ensual.in/" target="_blank" rel="noopener noreferrer" className="link-underline hover:text-cream">
                 WordPress Themes
