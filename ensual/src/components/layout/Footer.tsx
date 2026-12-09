@@ -114,6 +114,11 @@ export function Footer() {
                 Brand Assets
               </Link>
             </li>
+            <li>
+              <a href="https://wpthemes.ensual.in/" target="_blank" rel="noopener noreferrer" className="link-underline hover:text-cream">
+                WordPress Themes
+              </a>
+            </li>
           </ul>
         </div>
       </div>
