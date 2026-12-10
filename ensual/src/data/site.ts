@@ -7,8 +7,8 @@ export const SITE = {
     'Ensual is a growth agency for brands in India, the UAE and the Middle East. We find what is holding growth back, fix where marketing spend underperforms and build a measurable route to revenue across paid media, search, marketplaces and quick commerce.',
   founded: 2019,
   founder: 'Arup Mukherjee',
-  phone: '+91 8758715009',
-  phoneHref: 'tel:+918758715009',
+  phone: '+91 8160263071',
+  phoneHref: 'tel:+918160263071',
   email: 'connect@ensual.in',
   address: {
     locality: 'Surat',
