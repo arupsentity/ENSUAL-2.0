@@ -4,7 +4,7 @@ import { SERVICES } from '../../data/services'
 import { SITE } from '../../data/site'
 
 export const metadata = pageMeta({
-  title: 'Performance Marketing and E-commerce Growth Services',
+  title: 'Performance Marketing Services',
   description: 'Explore performance marketing, Google Ads, Meta Ads, marketplace management, quick commerce, retail media, website development and AI automation.',
   path: '/services',
 })
