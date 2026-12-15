@@ -9,7 +9,7 @@
  * Platform marks identify the channels ENSUAL plans for. They do not imply
  * partnership, certification or endorsement.
  */
-export type PlatformCategory = 'Search' | 'Social' | 'Video' | 'Retail media' | 'Marketplace' | 'Quick commerce' | 'Programmatic' | 'Audio'
+export type PlatformCategory = 'Search' | 'Social' | 'Video' | 'Retail media' | 'Marketplace' | 'Quick commerce' | 'Audio'
 
 export interface Platform {
   id: string
@@ -38,7 +38,6 @@ export const PLATFORMS: Record<string, Platform> = {
   ai: p('ai', 'AI', []),
   amazon: p('amazon', 'Amazon Ads', ['Retail media', 'Marketplace']),
   flipkart: p('flipkart', 'Flipkart Ads', ['Retail media', 'Marketplace']),
-  walmart: p('walmart', 'Walmart Connect', ['Retail media', 'Marketplace']),
   myntra: p('myntra', 'Myntra', ['Marketplace']),
   meesho: p('meesho', 'Meesho', ['Marketplace']),
   blinkit: p('blinkit', 'Blinkit', ['Quick commerce']),
@@ -47,7 +46,6 @@ export const PLATFORMS: Record<string, Platform> = {
   bigbasket: p('bigbasket', 'BigBasket', ['Quick commerce']),
   tataneu: p('tataneu', 'Tata Neu', ['Quick commerce']),
   zomato: p('zomato', 'Zomato', ['Quick commerce']),
-  programmatic: p('programmatic', 'Programmatic', ['Programmatic']),
   spotify: p('spotify', 'Spotify Ads', ['Audio']),
   // tools referenced on technology pages
   googlebrand: p('googlebrand', 'Google', ['Search']),
@@ -67,6 +65,5 @@ export const PLATFORM_GROUPS: { label: string; ids: string[]; note: string }[] =
   { label: 'Search', ids: ['google', 'microsoft', 'apple'], note: 'Capture intent at the moment of need.' },
   { label: 'Social', ids: ['meta', 'linkedin', 'tiktok', 'pinterest', 'snapchat', 'x', 'reddit'], note: 'Create demand with audience and creative precision.' },
   { label: 'Video and audio', ids: ['youtube', 'tiktok', 'spotify'], note: 'Build memory structures at efficient reach.' },
-  { label: 'Retail media', ids: ['amazon', 'flipkart', 'walmart'], note: 'Win the digital shelf where purchase happens.' },
-  { label: 'Programmatic', ids: ['programmatic'], note: 'Scale reach across premium open web inventory.' },
+  { label: 'Retail media', ids: ['amazon', 'flipkart'], note: 'Win the digital shelf where purchase happens.' },
 ]
