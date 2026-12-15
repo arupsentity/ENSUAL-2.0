@@ -14,7 +14,7 @@ const find = (slug: string) => ANALYSES.find((a) => a.slug === slug)
 const CASE_STUDY_METADATA: Record<string, { title: string; description: string }> = {
   mamaearth: {
     title: 'Mamaearth Revenue and Profit: Honasa FY26',
-    description: 'Mamaearth parent Honasa Consumer reported FY26 revenue of INR 2,391.9 crore and profit after tax of INR 200.2 crore. Review revenue growth, marketing spend and channel strategy.',
+    description: 'Honasa Consumer, Mamaearth's parent, reported FY26 revenue of INR 2,391.9 crore and profit of INR 200.2 crore. See revenue, marketing spend and channel analysis.',
   },
   nykaa: {
     title: 'Nykaa Revenue and Profit Analysis FY26',
