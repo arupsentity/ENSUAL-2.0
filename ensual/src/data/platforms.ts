@@ -9,7 +9,7 @@
  * Platform marks identify the channels ENSUAL plans for. They do not imply
  * partnership, certification or endorsement.
  */
-export type PlatformCategory = 'Search' | 'Social' | 'Video' | 'Retail media' | 'Marketplace' | 'Quick commerce' | 'Audio'
+export type PlatformCategory = 'Search' | 'Social' | 'Video' | 'Retail media' | 'Marketplace' | 'Quick commerce' | 'Audio' | 'Programmatic'
 
 export interface Platform {
   id: string
@@ -32,6 +32,7 @@ export const PLATFORMS: Record<string, Platform> = {
   x: p('x', 'X Ads', ['Social']),
   reddit: p('reddit', 'Reddit Ads', ['Social']),
   youtube: p('youtube', 'YouTube Ads', ['Video']),
+  dv360: p('dv360', 'Display & Video 360 (DV360)', ['Programmatic', 'Video']),
   metavideo: p('metavideo', 'Meta Video', ['Video']),
   'youtube-shorts': p('youtube-shorts', 'YouTube Shorts', ['Video']),
   reels: p('reels', 'Reels', ['Video', 'Social']),
@@ -66,4 +67,5 @@ export const PLATFORM_GROUPS: { label: string; ids: string[]; note: string }[] =
   { label: 'Social', ids: ['meta', 'linkedin', 'tiktok', 'pinterest', 'snapchat', 'x', 'reddit'], note: 'Create demand with audience and creative precision.' },
   { label: 'Video and audio', ids: ['youtube', 'tiktok', 'spotify'], note: 'Build memory structures at efficient reach.' },
   { label: 'Retail media', ids: ['amazon', 'flipkart'], note: 'Win the digital shelf where purchase happens.' },
+  { label: 'Programmatic', ids: ['dv360'], note: 'Plan, activate and optimise programmatic media through Display & Video 360.' },
 ]
