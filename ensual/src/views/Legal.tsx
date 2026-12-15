@@ -11,7 +11,7 @@ const UPDATED = '28 November 2026'
 const DOCS: Record<Doc, { title: string; description: string; sections: [string, string[]][] }> = {
   privacy: {
     title: 'Privacy Policy',
-    description: 'How Ensual collects, uses and protects personal information.',
+    description: 'Learn what personal information Ensual collects, why it is used, how it is protected and how to contact us about your data.',
     sections: [
       ['Who we are', [`Ensual provides performance marketing, commerce growth and technology services. Contact us at ${SITE.email} or ${SITE.phone}.`]],
       [
@@ -31,7 +31,7 @@ const DOCS: Record<Doc, { title: string; description: string; sections: [string,
   },
   terms: {
     title: 'Terms and Conditions',
-    description: 'Terms governing use of the Ensual website and tools.',
+    description: 'Read the terms for using the Ensual website, its content, interactive tools and indicative media planning estimates.',
     sections: [
       ['Use of this website', ['By using this website you agree to these terms. Content is provided for general information and may change without notice.']],
       [
@@ -49,7 +49,7 @@ const DOCS: Record<Doc, { title: string; description: string; sections: [string,
   },
   cookies: {
     title: 'Cookie Policy',
-    description: 'How Ensual uses cookies and similar technologies.',
+    description: 'Find out how Ensual uses browser storage, third-party content and cookies, and how website technology may change.',
     sections: [
       [
         'Current use',
