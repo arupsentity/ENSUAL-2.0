@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
     const canonicalUrl = request.nextUrl.clone()
     canonicalUrl.protocol = 'https:'
     canonicalUrl.hostname = 'ensual.in'
-    return NextResponse.redirect(canonicalUrl, 308)
+    return NextResponse.redirect(canonicalUrl, 301)
   }
 
   const accepts = request.headers.get('accept') || ''
