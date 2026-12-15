@@ -68,7 +68,7 @@ export const SERVICES: Service[] = [
     headline: 'Every channel accountable to one number.',
     accent: 'one number',
     intro:
-      'We plan, buy and optimise paid media across sixteen platforms, with budgets moving toward whatever produces profitable customers this week, not last quarter.',
+      'We plan, buy and optimise paid media across search, social, video, retail media and programmatic channels, with budgets moving toward what produces profitable customers.',
     image: PHOTOS.analytics,
     heroVariant: 'type',
     module: 'platform-matrix',
@@ -78,6 +78,7 @@ export const SERVICES: Service[] = [
       { title: 'Full funnel strategy', text: 'Prospecting, consideration and conversion planned as one system with shared budgets and goals.' },
       { title: 'Customer acquisition', text: 'New customer targets set against margin, payback period and lifetime value.' },
       { title: 'Paid media management', text: 'Daily bid, budget and placement management across every active platform.' },
+      { title: 'DV360 programmatic advertising', text: 'Programmatic campaign planning, activation and optimisation through Display & Video 360.' },
       { title: 'Conversion optimisation', text: 'Landing page and checkout tests that lift the return on every rupee already spent.' },
       { title: 'Audience strategy', text: 'First party data, lookalikes and contextual signals structured for each platform.' },
       { title: 'Creative testing', text: 'Structured concept, hook and format testing with clear decision rules.' },
@@ -109,9 +110,9 @@ export const SERVICES: Service[] = [
       { title: 'Launch', text: 'Rebuilt structures with test plans and decision rules.' },
       { title: 'Compound', text: 'Weekly reallocation and monthly strategic review.' },
     ],
-    platforms: ['google', 'meta', 'youtube', 'microsoft', 'linkedin', 'tiktok', 'pinterest', 'snapchat', 'x', 'reddit', 'amazon', 'flipkart', 'apple', 'spotify'],
+    platforms: ['google', 'meta', 'youtube', 'dv360', 'microsoft', 'linkedin', 'tiktok', 'pinterest', 'snapchat', 'x', 'reddit', 'amazon', 'flipkart', 'apple', 'spotify'],
     related: ['aurevia-living', 'morrow-collective', 'veyra-electronics'],
-    seo: 'Full funnel performance marketing across Google, Meta, YouTube, LinkedIn and retail media, managed against commercial outcomes.',
+    seo: 'Full funnel performance marketing across Google, Meta, YouTube, Display & Video 360 (DV360), LinkedIn and retail media, managed against commercial outcomes.',
   },
   {
     slug: 'marketplace-management',
