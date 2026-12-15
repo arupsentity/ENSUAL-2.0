@@ -5,7 +5,7 @@ import { SITE } from '../../data/site'
 
 export const metadata = pageMeta({
   title: 'Growth Marketing Services',
-  description: 'Performance marketing, Google, Meta, LinkedIn, X and Reddit Ads, marketplace and quick commerce management, retail media, website development and AI automation for India and the UAE.',
+  description: 'Explore Ensual services across performance marketing, paid media, marketplaces, quick commerce, retail media and AI automation.',
   path: '/services',
 })
 
