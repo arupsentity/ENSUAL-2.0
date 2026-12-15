@@ -6,10 +6,9 @@ const LINK_HEADER =
 
 export function proxy(request: NextRequest) {
   const hostname = request.nextUrl.hostname.toLowerCase()
-  const forwardedProto = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim()
 
-  // Keep all public URLs on the HTTPS, non-www canonical host.
-  if (hostname === 'www.ensual.in' || (request.nextUrl.protocol === 'http:' && forwardedProto !== 'https')) {
+  // Keep the www alias on the HTTPS, non-www canonical host.
+  if (hostname === 'www.ensual.in') {
     const canonicalUrl = request.nextUrl.clone()
     canonicalUrl.protocol = 'https:'
     canonicalUrl.hostname = 'ensual.in'
