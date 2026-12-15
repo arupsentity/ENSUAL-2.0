@@ -18,9 +18,9 @@ export interface ServiceContent {
 
 export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   'performance-marketing': {
-    metaTitle: 'Performance Marketing Agency in India and the UAE',
+    metaTitle: 'Performance Marketing Agency in India',
     metaDescription:
-      'Performance marketing across Google, Meta, LinkedIn, retail media and DV360, measured against acquisition cost and margin.',
+      'Performance marketing agency for Google, Meta, LinkedIn and DV360. Plan paid media around customer acquisition cost, revenue and contribution margin.',
     problem: {
       title: 'Ad spend keeps rising. Revenue does not keep up.',
       body: [
@@ -44,7 +44,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   'marketplace-management': {
     metaTitle: 'Amazon and Flipkart Marketplace Management Agency',
     metaDescription:
-      'Marketplace management for Amazon, Flipkart, Myntra and Meesho. Listings, catalogue, pricing, advertising and SKU profitability managed together as one system.',
+      'Amazon and Flipkart marketplace management for brands. Improve product listings, catalogue quality, marketplace ads, pricing and SKU-level profitability.',
     problem: {
       title: 'Marketplace sales are growing. Profit is hard to find.',
       body: [
@@ -65,9 +65,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'quick-commerce': {
-    metaTitle: 'Quick Commerce Growth on Blinkit and Zepto',
+    metaTitle: 'Quick Commerce Agency for Blinkit, Zepto and Instamart',
     metaDescription:
-      'Grow on Blinkit, Zepto and Swiggy Instamart through assortment, availability, product discovery and sponsored placements.',
+      'Quick commerce growth on Blinkit, Zepto and Swiggy Instamart. Improve assortment, product visibility, stock availability and sponsored ad performance.',
     problem: {
       title: 'Your products are listed. They are not being found.',
       body: [
@@ -88,9 +88,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'google-ads': {
-    metaTitle: 'Google Ads Management for Search and Shopping',
+    metaTitle: 'Google Ads Agency in India | Search and Shopping',
     metaDescription:
-      'Google Ads for Search, Shopping, Performance Max and YouTube, supported by accurate conversion tracking.',
+      'Google Ads agency managing Search, Shopping, Performance Max and YouTube campaigns, with conversion tracking tied to qualified leads and sales.',
     problem: {
       title: 'Google takes more control every year. Your data decides what it learns.',
       body: [
@@ -111,9 +111,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'meta-ads': {
-    metaTitle: 'Meta Ads Management for Facebook and Instagram',
+    metaTitle: 'Meta Ads Agency in India | Facebook and Instagram',
     metaDescription:
-      'Facebook and Instagram advertising with disciplined creative testing, Advantage+ campaigns, catalogue ads and Conversions API set up for reliable measurement.',
+      'Meta Ads management for Facebook and Instagram. Test creative, manage Advantage+ and catalogue campaigns, and improve measurement with Conversions API.',
     problem: {
       title: 'Your ads stop working faster than you can replace them.',
       body: [
@@ -136,7 +136,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   'linkedin-ads': {
     metaTitle: 'LinkedIn Ads Agency for B2B Lead Generation',
     metaDescription:
-      'LinkedIn Ads for B2B, SaaS and technology firms, with account targeting, lead generation and CRM pipeline measurement.',
+      'LinkedIn Ads agency for B2B lead generation. Reach target accounts and decision-makers, improve lead quality and connect campaigns to CRM pipeline.',
     problem: {
       title: 'LinkedIn leads are expensive. Many never become pipeline.',
       body: [
@@ -157,9 +157,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'x-ads': {
-    metaTitle: 'X Ads Agency for Awareness and Conversion Campaigns',
+    metaTitle: 'X Ads Management Agency for Campaigns',
     metaDescription:
-      'X advertising for launches, live moments and conversation-led campaigns, with X Pixel and Conversion API tracking so results can be measured properly.',
+      'X Ads management for launches, events and real-time campaigns. Plan audience targeting, creative and conversion tracking around measurable objectives.',
     problem: {
       title: 'Timing decides results on X. Most campaigns arrive late.',
       body: [
@@ -180,9 +180,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'reddit-ads': {
-    metaTitle: 'Reddit Ads Agency for Community-Led Advertising',
+    metaTitle: 'Reddit Ads Agency for Community-Led Campaigns',
     metaDescription:
-      'Reddit Ads built around relevant communities, interest targeting and conversion tracking for considered purchases.',
+      'Reddit Ads agency for community-led campaigns. Reach relevant subreddits and interest groups with native creative and conversion tracking.',
     problem: {
       title: 'Your buyers research on Reddit. Ordinary ads get ignored there.',
       body: [
@@ -203,9 +203,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'retail-media': {
-    metaTitle: 'Retail Media Agency for Amazon Ads and Flipkart Ads',
+    metaTitle: 'Amazon Ads and Flipkart Ads Management Agency',
     metaDescription:
-      'Amazon Ads and Flipkart Ads management, with sponsored placements measured against total sales, new customers and SKU profit.',
+      'Amazon Ads and Flipkart Ads management for marketplace brands. Plan sponsored products and brand placements around sales, new customers and SKU profit.',
     problem: {
       title: 'Retail media reports strong ROAS. Total sales barely move.',
       body: [
@@ -226,9 +226,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'website-development': {
-    metaTitle: 'Conversion-Focused Website Development Agency',
+    metaTitle: 'Website Development Agency for E-commerce and Leads',
     metaDescription:
-      'E-commerce and lead generation websites built for speed, conversion tracking, Core Web Vitals and ongoing testing.',
+      'Website development agency for e-commerce and lead generation. Build fast, conversion-focused websites with technical SEO, analytics and Core Web Vitals in mind.',
     problem: {
       title: 'You pay for traffic. Your website loses most of it.',
       body: [
@@ -249,9 +249,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'ai-automation': {
-    metaTitle: 'AI Agents and Marketing Automation for Growth Teams',
+    metaTitle: 'AI Automation Agency for Marketing Teams',
     metaDescription:
-      'Custom AI agents and marketing automation for reporting, research, CRM workflows and campaign operations, with human approval at the points that matter.',
+      'AI automation and AI agents for marketing teams. Automate reporting, research, CRM workflows and campaign operations with human approval controls.',
     problem: {
       title: 'Your team spends more time preparing work than doing it.',
       body: [
