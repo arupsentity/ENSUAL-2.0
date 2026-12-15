@@ -14,6 +14,9 @@ Ensual works across paid media, search, marketplaces, quick commerce, website de
 - [Quick Commerce](https://ensual.in/services/quick-commerce)
 - [Google Ads](https://ensual.in/services/google-ads)
 - [Meta Ads](https://ensual.in/services/meta-ads)
+- [LinkedIn Ads](https://ensual.in/services/linkedin-ads)
+- [X Ads](https://ensual.in/services/x-ads)
+- [Reddit Ads](https://ensual.in/services/reddit-ads)
 - [Retail Media Advertising](https://ensual.in/services/retail-media)
 - [Website Development](https://ensual.in/services/website-development)
 - [AI Agents and Automation](https://ensual.in/services/ai-automation)
@@ -25,7 +28,7 @@ Explore the complete [services directory](https://ensual.in/services).
 - Website: https://ensual.in
 - Growth enquiry: https://ensual.in/contact
 - Email: connect@ensual.in
-- Phone: +91 8758715009
+- Phone: +91 87587 15009
 - Location: Surat, Gujarat 395009, India
 
 For a media investment plan, visit [Ensual Smart Media Planner](https://ensual.in/media-planner).

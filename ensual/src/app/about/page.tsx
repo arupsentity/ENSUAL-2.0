@@ -2,8 +2,8 @@ import About from '../../views/About'
 import { JsonLd, breadcrumb, pageMeta } from '../../lib/seo'
 
 export const metadata = pageMeta({
-  title: 'About Ensual | Growth and Performance Marketing Agency',
-  description: 'Learn how Ensual helps businesses grow through performance marketing, paid media, SEO, marketplaces and commercial growth strategies across India and the UAE.',
+  title: 'About the Agency',
+  description: 'Learn how Ensual approaches commercial growth through paid media, marketplaces, quick commerce, website development and automation in India and the UAE.',
   path: '/about',
 })
 

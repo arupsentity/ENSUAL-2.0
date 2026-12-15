@@ -3,7 +3,7 @@ import { JsonLd, breadcrumb, pageMeta } from '../../lib/seo'
 import { SITE } from '../../data/site'
 
 export const metadata = pageMeta({
-  title: 'Contact Ensual: Discuss Your Growth Challenges',
+  title: 'Contact: Discuss Your Growth Challenges',
   description: `Talk to Ensual about growth, paid media, marketplaces and quick commerce in India and the UAE. Call ${SITE.phone} or email ${SITE.email}.`,
   path: '/contact',
 })
