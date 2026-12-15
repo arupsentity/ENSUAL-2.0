@@ -31,6 +31,21 @@ const config = {
   async headers() {
     return [
       {
+        source: '/',
+        headers: [
+          {
+            key: 'Link',
+            value: '<https://ensual.in/llms.txt>; rel="describedby"; type="text/plain", <https://ensual.in/homepage.md>; rel="alternate"; type="text/markdown"',
+          },
+        ],
+      },
+      {
+        source: '/homepage.md',
+        headers: [
+          { key: 'Content-Type', value: 'text/markdown; charset=utf-8' },
+        ],
+      },
+      {
         source: '/:path*',
         headers: [
           { key: 'Content-Security-Policy', value: csp },
@@ -70,7 +85,7 @@ const config = {
       },
       {
         source: '/insights/:slug*',
-        destination: 'https://blog.ensual.in/',
+        destination: 'https://blog.ensual.in/:slug*',
         permanent: true,
       },
       {

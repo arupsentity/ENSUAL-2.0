@@ -4,8 +4,7 @@ import { SERVICES } from '../data/services'
 import { ANALYSES } from '../data/analyses'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
-  const u = (path: string, changeFrequency: 'weekly' | 'monthly' | 'yearly', priority: number) => ({ url: `${SITE.url}${path}`, lastModified: now, changeFrequency, priority })
+  const u = (path: string, changeFrequency: 'weekly' | 'monthly' | 'yearly', priority: number) => ({ url: `${SITE.url}${path}`, changeFrequency, priority })
   return [
     u('', 'weekly', 1),
     u('/services', 'monthly', 0.9),

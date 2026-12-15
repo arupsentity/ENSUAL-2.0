@@ -1,14 +1,14 @@
 export const SITE = {
   name: 'Ensual',
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://ensual.in').replace(/\/$/, ''),
+  url: 'https://ensual.in',
   positioning: 'A Top 1% Growth Agency',
   tagline: 'Commercial Growth with Right Performance',
   description:
     'Ensual is a growth agency for brands in India, the UAE and the Middle East. We find what is holding growth back, fix where marketing spend underperforms and build a measurable route to revenue across paid media, search, marketplaces and quick commerce.',
   founded: 2019,
   founder: 'Arup Mukherjee',
-  phone: '+91 8160263071',
-  phoneHref: 'tel:+918160263071',
+  phone: '+91 87587 15009',
+  phoneHref: 'tel:+918758715009',
   email: 'connect@ensual.in',
   address: {
     locality: 'Surat',

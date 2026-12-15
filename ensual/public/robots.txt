@@ -32,7 +32,4 @@ Disallow: /
 User-agent: Applebot-Extended
 Disallow: /
 
-Content-Signal: search=yes, ai-train=no
-
 Sitemap: https://ensual.in/sitemap.xml
-Host: https://ensual.in

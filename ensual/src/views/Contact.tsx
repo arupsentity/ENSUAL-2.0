@@ -2,7 +2,6 @@
 
 import { Turnstile, TURNSTILE_SITE_KEY } from '../components/ui/Turnstile'
 import { useEffect, useState, type FormEvent } from 'react'
-import { useSearchParams } from 'next/navigation'
 import { AnimatePresence, motion } from 'motion/react'
 import { Field, Honeypot } from '../components/ui/Field'
 import { Button } from '../components/ui/Button'
@@ -27,9 +26,13 @@ type Form = {
 }
 const EMPTY: Form = { fullName: '', email: '', phone: '', company: '', website: '', industry: '', service: '', investment: '', geography: '', brief: '', consent: false }
 
-export default function Contact() {
-  const params = useSearchParams()
-  const [f, setF] = useState<Form>(EMPTY)
+function initialServiceValue(initialService?: string) {
+  const service = getService(initialService)
+  return service ? SERVICE_OPTIONS.find((option) => option.toLowerCase() === service.name.toLowerCase()) ?? '' : ''
+}
+
+export default function Contact({ initialService }: { initialService?: string }) {
+  const [f, setF] = useState<Form>(() => ({ ...EMPTY, service: initialServiceValue(initialService) }))
   const [hp, setHp] = useState('')
   const [token, setToken] = useState('')
   const [tsReset, setTsReset] = useState(0)
@@ -37,13 +40,6 @@ export default function Contact() {
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   const { state, error, serverFields, submit, reset } = useSubmit('/api/contact')
 
-  useEffect(() => {
-    const s = getService(params.get('service') ?? undefined)
-    if (s) {
-      const match = SERVICE_OPTIONS.find((o) => o.toLowerCase() === s.name.toLowerCase())
-      if (match) setF((x) => ({ ...x, service: match }))
-    }
-  }, [params])
   useEffect(() => {
     if (Object.keys(serverFields).length) setErrors((e) => ({ ...e, ...serverFields }))
   }, [serverFields])
