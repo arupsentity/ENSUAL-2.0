@@ -20,7 +20,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   'performance-marketing': {
     metaTitle: 'Performance Marketing Agency in India and the UAE',
     metaDescription:
-      'Paid media across Google, Meta, LinkedIn and retail media, managed against customer acquisition cost, contribution margin and payback. For brands in India, the UAE and the Middle East.',
+      'Performance marketing across Google, Meta, LinkedIn, retail media and DV360, measured against acquisition cost and margin.',
     problem: {
       title: 'Ad spend keeps rising. Revenue does not keep up.',
       body: [
@@ -65,9 +65,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'quick-commerce': {
-    metaTitle: 'Quick Commerce Agency for Blinkit, Zepto and Instamart',
+    metaTitle: 'Quick Commerce Growth on Blinkit and Zepto',
     metaDescription:
-      'Quick commerce growth on Blinkit, Zepto and Swiggy Instamart. Assortment, availability, discoverability and sponsored placements managed by city and pin code.',
+      'Grow on Blinkit, Zepto and Swiggy Instamart through assortment, availability, product discovery and sponsored placements.',
     problem: {
       title: 'Your products are listed. They are not being found.',
       body: [
@@ -88,9 +88,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'google-ads': {
-    metaTitle: 'Google Ads Agency for Search, Shopping and Performance Max',
+    metaTitle: 'Google Ads Management for Search and Shopping',
     metaDescription:
-      'Google Ads management covering Search, Shopping, Performance Max, YouTube and Demand Gen, built on clean conversion data and query level economics. India and UAE.',
+      'Google Ads for Search, Shopping, Performance Max and YouTube, supported by accurate conversion tracking.',
     problem: {
       title: 'Google takes more control every year. Your data decides what it learns.',
       body: [
@@ -111,7 +111,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'meta-ads': {
-    metaTitle: 'Meta Ads Agency for Facebook and Instagram Advertising',
+    metaTitle: 'Meta Ads Management for Facebook and Instagram',
     metaDescription:
       'Facebook and Instagram advertising with disciplined creative testing, Advantage+ campaigns, catalogue ads and Conversions API set up for reliable measurement.',
     problem: {
@@ -136,7 +136,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   'linkedin-ads': {
     metaTitle: 'LinkedIn Ads Agency for B2B Lead Generation',
     metaDescription:
-      'LinkedIn advertising for B2B, SaaS and technology companies. Account based campaigns, lead generation and CRM integration measured against pipeline, not form fills.',
+      'LinkedIn Ads for B2B, SaaS and technology firms, with account targeting, lead generation and CRM pipeline measurement.',
     problem: {
       title: 'LinkedIn leads are expensive. Many never become pipeline.',
       body: [
@@ -182,7 +182,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   'reddit-ads': {
     metaTitle: 'Reddit Ads Agency for Community-Led Advertising',
     metaDescription:
-      'Reddit advertising built around communities and genuine interest. Conversation based creative, interest targeting and Reddit Pixel tracking for considered purchases.',
+      'Reddit Ads built around relevant communities, interest targeting and conversion tracking for considered purchases.',
     problem: {
       title: 'Your buyers research on Reddit. Ordinary ads get ignored there.',
       body: [
@@ -205,7 +205,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   'retail-media': {
     metaTitle: 'Retail Media Agency for Amazon Ads and Flipkart Ads',
     metaDescription:
-      'Retail media management for Amazon Ads and Flipkart Ads. Sponsored Products, Sponsored Brands and display measured against total sales, new-to-brand customers and SKU profit.',
+      'Amazon Ads and Flipkart Ads management, with sponsored placements measured against total sales, new customers and SKU profit.',
     problem: {
       title: 'Retail media reports strong ROAS. Total sales barely move.',
       body: [
@@ -228,7 +228,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   'website-development': {
     metaTitle: 'Conversion-Focused Website Development Agency',
     metaDescription:
-      'Fast e-commerce and lead generation websites built on Shopify, WordPress or custom stacks, with conversion tracking, Core Web Vitals and testing built in from the start.',
+      'E-commerce and lead generation websites built for speed, conversion tracking, Core Web Vitals and ongoing testing.',
     problem: {
       title: 'You pay for traffic. Your website loses most of it.',
       body: [
