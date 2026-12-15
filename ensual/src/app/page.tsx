@@ -3,10 +3,10 @@ import { JsonLd, ORG_LD, WEBSITE_LD, faqLd, pageMeta } from '../lib/seo'
 import { HOME_FAQS } from '../data/home'
 
 export const metadata = pageMeta({
-  title: 'Ensual | A Top 1% Growth Agency in India and the UAE',
+  title: 'Performance Marketing & Growth Agency in India',
   absoluteTitle: true,
   description:
-    'Ensual helps brands grow through performance marketing, marketplaces and quick commerce in India and the UAE.',
+    'Ensual helps brands grow with performance marketing, Google and Meta Ads, marketplace management and quick commerce across India and the UAE.',
   path: '/',
 })
 
