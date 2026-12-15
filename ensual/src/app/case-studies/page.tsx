@@ -2,7 +2,7 @@ import CaseStudies from '../../views/CaseStudies'
 import { JsonLd, breadcrumb, pageMeta } from '../../lib/seo'
 
 export const metadata = pageMeta({
-  title: 'Independent Growth Analyses of Indian and UAE Brands',
+  title: 'Growth Case Studies and Brand Analyses',
   description: 'Sourced growth breakdowns of brands such as Mamaearth, Nykaa, boAt, Lenskart, talabat and LuLu. Market context, channels, measurement and limitations.',
   path: '/case-studies',
 })
