@@ -65,7 +65,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
   },
   'quick-commerce': {
-    metaTitle: 'Quick Commerce Agency for Blinkit, Zepto and Instamart',
+    metaTitle: 'Blinkit and Zepto Quick Commerce Agency',
     metaDescription:
       'Quick commerce growth on Blinkit, Zepto and Swiggy Instamart. Improve assortment, product visibility, stock availability and sponsored ad performance.',
     problem: {
@@ -228,7 +228,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   'website-development': {
     metaTitle: 'Website Development Agency for E-commerce and Leads',
     metaDescription:
-      'Website development agency for e-commerce and lead generation. Build fast, conversion-focused websites with technical SEO, analytics and Core Web Vitals in mind.',
+      'Website development for e-commerce and lead generation, built for speed, technical SEO, conversion tracking and Core Web Vitals.',
     problem: {
       title: 'You pay for traffic. Your website loses most of it.',
       body: [
