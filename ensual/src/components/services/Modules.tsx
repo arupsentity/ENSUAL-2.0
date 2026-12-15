@@ -118,7 +118,7 @@ function Flywheel() {
       <div>
         <AnimatePresence mode="wait">
           <motion.div key={a} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.5, ease }}>
-            <h4 className="text-h3 font-medium">{nodes[a].t}</h4>
+            <h3 className="text-h3 font-medium">{nodes[a].t}</h3>
             <p className="mt-4 max-w-md text-lead text-ink/70">{nodes[a].d}</p>
           </motion.div>
         </AnimatePresence>
@@ -225,7 +225,7 @@ function CampaignExplorer() {
       <AnimatePresence mode="wait">
         <motion.div key={i} className="lg:col-span-8" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease }}>
           <p className="eyebrow text-cream/50">{c.stage}</p>
-          <h4 className="mt-3 text-h3 font-medium">{c.t}</h4>
+          <h3 className="mt-3 text-h3 font-medium">{c.t}</h3>
           <p className="mt-3 text-lead text-cream/75">{c.role}</p>
           <p className="mt-2 text-sm text-cream/50">Inventory: {c.inv}</p>
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
@@ -357,7 +357,7 @@ function Abm() {
       <AnimatePresence mode="wait">
         <motion.div key={i} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease }}>
           <p className="font-mono text-sm text-coffee">{tiers[i].t}</p>
-          <h4 className="mt-2 text-h3 font-medium">{tiers[i].n}</h4>
+          <h3 className="mt-2 text-h3 font-medium">{tiers[i].n}</h3>
           <p className="mt-4 text-lead text-cream/70">{tiers[i].f}</p>
           <p className="eyebrow mt-8 text-cream/50">Example budget weight</p>
           <p className="mt-2 text-6xl font-medium tracking-[-0.05em]">{tiers[i].w}%</p>
