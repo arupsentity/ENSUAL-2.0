@@ -3,8 +3,8 @@ import { JsonLd, ORG_ID, breadcrumb, pageMeta } from '../../lib/seo'
 import { SITE } from '../../data/site'
 
 export const metadata = pageMeta({
-  title: 'Smart Media Planner: Build a Media Plan and Download a PDF',
-  description: 'Plan your advertising budget across Google, Meta, LinkedIn, marketplaces and quick commerce. Get an indicative allocation, funnel and campaign structure as a PDF.',
+  title: 'Media Planner: Build a Paid Media Plan',
+  description: 'Plan budgets across Google, Meta, LinkedIn, marketplaces and quick commerce. Build an indicative media plan with channel allocation and campaign structure.',
   path: '/media-planner',
 })
 
