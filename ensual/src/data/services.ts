@@ -111,7 +111,7 @@ export const SERVICES: Service[] = [
     ],
     platforms: ['google', 'meta', 'youtube', 'microsoft', 'linkedin', 'tiktok', 'pinterest', 'snapchat', 'x', 'reddit', 'amazon', 'flipkart', 'apple', 'spotify'],
     related: ['aurevia-living', 'morrow-collective', 'veyra-electronics'],
-    seo: 'Full funnel performance marketing across Google, Meta, YouTube, LinkedIn, retail media and programmatic, managed against commercial outcomes.',
+    seo: 'Full funnel performance marketing across Google, Meta, YouTube, LinkedIn and retail media, managed against commercial outcomes.',
   },
   {
     slug: 'marketplace-management',
@@ -132,7 +132,6 @@ export const SERVICES: Service[] = [
       { title: 'Flipkart Seller Hub', text: 'Listings, pricing, promotions and Flipkart Ads managed together.' },
       { title: 'Myntra', text: 'Fashion catalogue standards, imagery and event readiness.' },
       { title: 'Meesho', text: 'Value focused assortment and price competitiveness at scale.' },
-      { title: 'Walmart Marketplace', text: 'Listing quality, content scores and Walmart Connect campaigns.' },
       { title: 'Listing optimisation', text: 'Titles, attributes and imagery written for search relevance and conversion.' },
       { title: 'Catalogue management', text: 'Variation structures, attribute completeness and error resolution.' },
       { title: 'Pricing and promotions', text: 'Deal calendars, coupons and price position against competitors.' },
@@ -165,7 +164,7 @@ export const SERVICES: Service[] = [
     ],
     platforms: ['amazon', 'flipkart', 'myntra', 'meesho'],
     related: ['orovia-home', 'forme-studio', 'veyra-electronics'],
-    seo: 'E-commerce marketplace management for Amazon, Flipkart, Myntra, Meesho and Walmart. Listings, catalogue, pricing, advertising and analytics.',
+    seo: 'E-commerce marketplace management for Amazon, Flipkart, Myntra and Meesho. Listings, catalogue, pricing, advertising and analytics.',
   },
   {
     slug: 'quick-commerce',
@@ -461,7 +460,7 @@ export const SERVICES: Service[] = [
     kicker: 'Marketplace advertising',
     headline: 'Advertise where the checkout is one tap away.',
     accent: 'one tap',
-    intro: 'Retail media sits closest to purchase. We manage Sponsored Products, Sponsored Brands and display across Amazon, Flipkart and Walmart against total sales impact.',
+    intro: 'Retail media sits closest to purchase. We manage Sponsored Products, Sponsored Brands and display across Amazon and Flipkart against total sales impact.',
     image: PHOTOS.shoppingBags,
     heroVariant: 'fullbleed',
     module: 'search-shelf',
@@ -470,7 +469,6 @@ export const SERVICES: Service[] = [
     capabilities: [
       { title: 'Amazon Ads', text: 'Sponsored Products, Brands, Display and DSP.' },
       { title: 'Flipkart Ads', text: 'Product listing ads, brand ads and display.' },
-      { title: 'Walmart Connect', text: 'Sponsored Search and onsite display.' },
       { title: 'Sponsored Product campaigns', text: 'Keyword and product targeting by SKU economics.' },
       { title: 'Sponsored Brand campaigns', text: 'Headline, video and store spotlight placements.' },
       { title: 'Retail media measurement', text: 'New to brand, halo sales and TACoS reporting.' },
@@ -499,7 +497,7 @@ export const SERVICES: Service[] = [
     ],
     platforms: ['amazon', 'flipkart', 'myntra', 'meesho'],
     related: ['orovia-home', 'veyra-electronics'],
-    seo: 'Retail media advertising on Amazon Ads, Flipkart Ads and Walmart Connect. Sponsored Products, Sponsored Brands and retail media measurement.',
+    seo: 'Retail media advertising on Amazon Ads and Flipkart Ads. Sponsored Products, Sponsored Brands and retail media measurement.',
   },
   {
     slug: 'website-development',
