@@ -26,7 +26,7 @@ export default async function Page({ params }: Props) {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Article',
+          '@type': 'Report',
           headline: `${a.brand}: ${a.headline}`,
           description: a.summary,
           about: { '@type': 'Organization', name: a.owner ?? a.brand },

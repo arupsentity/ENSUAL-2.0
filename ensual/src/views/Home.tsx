@@ -36,6 +36,7 @@ export default function Home() {
             <span className="hero-line">
               <span style={{ animationDelay: '0.05s' }}>Your ad spend is up.</span>
             </span>
+            {' '}
             <span className="hero-line">
               <span className="text-ember" style={{ animationDelay: '0.18s' }}>
                 Is your revenue?
