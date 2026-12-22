@@ -1,12 +1,6 @@
 
-/**
- * Platform logo wall. Marks come in this order of preference:
- *  1. An official file placed in /public/platforms/<id>.svg (from the brand's own press or brand resource page)
- *  2. The Simple Icons mark (CC0, brand colour and proportions preserved)
- * Logos keep their original colours on a neutral white tile. They identify
- * the platforms Ensual plans for and do not imply partnership or endorsement.
- */
-type Mark = { id: string; name: string; tileBg?: string; use: string }
+/** Platforms by group, named in text. Naming them does not imply partnership or endorsement. */
+type Mark = { id: string; name: string; use: string }
 
 const GROUPS: { title: string; text: string; items: Mark[] }[] = [
   {
@@ -52,13 +46,11 @@ export function PlatformShowcase() {
             <h3 className="font-heading text-[1.75rem] leading-tight">{g.title}</h3>
             <p className="mt-3 text-ink/70">{g.text}</p>
           </div>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-9">
+          <ul className="platform-list lg:col-span-9">
             {g.items.map((m, i) => (
-              <li key={m.id} data-reveal-css style={{ transitionDelay: `${i * 70}ms` }}>
-                <div className="platform-tile group h-full" style={m.tileBg ? { background: m.tileBg } : undefined}>
-                  <p className="text-center font-mono text-[0.95rem] text-ink">{m.name}</p>
-                  <p className="text-center text-[0.8rem] leading-snug text-ink/60">{m.use}</p>
-                </div>
+              <li key={m.id} data-reveal-css style={{ transitionDelay: `${i * 60}ms` }}>
+                <p className="font-heading text-[1.7rem] leading-tight">{m.name}</p>
+                <p className="text-ink/75">{m.use}</p>
               </li>
             ))}
           </ul>

@@ -1,4 +1,5 @@
 import { LinkButton } from './Button'
+import { MarkField } from '../motion/MarkField'
 
 /** Closing conversion band used at the end of pages. */
 export function CtaBand({
@@ -14,8 +15,8 @@ export function CtaBand({
 }) {
   return (
     <section className="dark-surface on-dark">
-      <div className="container-x section grid gap-10 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
+      <div className="container-x section grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-7">
           <h2 className="text-h2" data-reveal-css>
             {title}
           </h2>
@@ -24,8 +25,7 @@ export function CtaBand({
               {text}
             </p>
           )}
-        </div>
-        <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+          <div className="mt-10 flex flex-wrap gap-3">
           <LinkButton to={primary.to} variant="ember">
             {primary.label}
           </LinkButton>
@@ -34,6 +34,10 @@ export function CtaBand({
               {secondary.label}
             </LinkButton>
           )}
+          </div>
+        </div>
+        <div className="lg:col-span-5">
+          <MarkField shapes={['question', 'bubble', 'logo']} hold={3600} className="field-block" />
         </div>
       </div>
     </section>

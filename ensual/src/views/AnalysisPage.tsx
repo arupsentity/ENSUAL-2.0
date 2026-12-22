@@ -1,6 +1,8 @@
 import { Link } from '../lib/router'
 import type { Analysis } from '../data/analyses'
 import { CtaBand } from '../components/ui/Cta'
+import { Stage } from '../components/ui/Stage'
+import { RiseTitle } from '../components/motion/Words'
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -22,8 +24,7 @@ const List = ({ items }: { items: string[] }) => (
 export default function AnalysisPage({ a }: { a: Analysis }) {
   return (
     <article>
-      <header className="dark-surface on-dark">
-        <div className="container-x pb-16 pt-36 md:pb-20 md:pt-44">
+      <Stage shapes={[`text:${a.brand.charAt(0)}`, 'magnify', 'bars']}>
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap gap-2 text-[0.85rem] text-cream/60">
               <li>
@@ -46,11 +47,13 @@ export default function AnalysisPage({ a }: { a: Analysis }) {
           <p className="mt-10 font-mono text-ember">
             {a.label} · {a.market}
           </p>
-          <h1 className="mt-4 text-h1">{a.brand}</h1>
+          <h1 className="stage-title mt-4">
+            <RiseTitle text={a.brand} />
+          </h1>
           <p className="mt-4 max-w-3xl font-heading text-[clamp(1.5rem,2.4vw,2.2rem)] leading-snug text-cream/85">{a.headline}</p>
-          <div className="mt-10 grid gap-8 border-t border-line-dark pt-8 md:grid-cols-12">
-            <p className="text-lead text-cream/75 md:col-span-7">{a.summary}</p>
-            <dl className="grid grid-cols-2 gap-4 text-[0.95rem] md:col-span-4 md:col-start-9">
+          <div className="mt-8 grid gap-8">
+            <p className="max-w-xl text-cream/80">{a.summary}</p>
+            <dl className="flex flex-wrap gap-x-10 gap-y-4 text-[0.95rem]">
               {a.owner && (
                 <div>
                   <dt className="text-cream/50">Company</dt>
@@ -67,8 +70,7 @@ export default function AnalysisPage({ a }: { a: Analysis }) {
               </div>
             </dl>
           </div>
-        </div>
-      </header>
+      </Stage>
 
       <div className="border-b border-line bg-cream-2">
         <p className="container-x py-4 text-[0.92rem] text-ink/75">

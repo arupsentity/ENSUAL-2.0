@@ -25,6 +25,7 @@ const config = {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'blog.ensual.in', pathname: '/wp-content/uploads/**' },
     ],
   },
 
@@ -65,6 +66,10 @@ const config = {
             value: 'max-age=31536000; includeSubDomains',
           },
         ],
+      },
+      {
+        source: '/media/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
       },
       {
         source: '/api/:path*',

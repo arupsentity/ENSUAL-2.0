@@ -2,36 +2,35 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from '../lib/router'
 import { ANALYSES } from '../data/analyses'
 import { CtaBand } from '../components/ui/Cta'
+import { Stage } from '../components/ui/Stage'
+import { RiseTitle } from '../components/motion/Words'
 
 export default function CaseStudies() {
   return (
     <>
-      <section className="dark-surface on-dark">
-        <div className="container-x pb-16 pt-36 md:pb-24 md:pt-44">
-          <h1 className="max-w-[16ch] text-h1">How growing brands in India and the UAE compete.</h1>
-          <div className="mt-12 grid gap-10 border-t border-line-dark pt-10 lg:grid-cols-12">
-            <p className="text-lead text-cream/75 lg:col-span-7">
-              Independent growth analyses of public brands. Each one looks at the market, the commercial challenges, the channels the brand relies on and what we would measure, using company filings, credible reporting and what is visible on their websites.
-            </p>
-            <div className="rounded-sm border border-line-dark p-6 text-[0.95rem] text-cream/70 lg:col-span-4 lg:col-start-9">
-              <p className="font-mono text-cream">About these analyses</p>
-              <p className="mt-2">These brands are not Ensual clients and have not endorsed this work. Figures are taken from the cited sources. Where a number is not public, we say so. Worked examples are labelled as illustrative.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Stage shapes={['magnify', 'gap', 'bars']} ticker={ANALYSES.map((a) => a.brand)}>
+        <h1 className="stage-title">
+          <RiseTitle text="How growing brands in India and the UAE compete." accent="compete." />
+        </h1>
+        <p className="hero-fade stage-intro" style={{ animationDelay: '0.45s' }}>
+          Independent growth analyses of public brands. Each one looks at the market, the commercial challenges, the channels the brand relies on and what we would measure, using company filings, credible reporting and what is visible on their websites.
+        </p>
+        <p className="hero-fade mt-8 max-w-xl text-[0.95rem] text-cream/75" style={{ animationDelay: '0.6s' }}>
+          These brands are not Ensual clients and have not endorsed this work. Figures are taken from the cited sources. Where a number is not public, we say so. Worked examples are labelled as illustrative.
+        </p>
+      </Stage>
 
       <section className="section">
         <div className="container-x">
           <ul className="border-t border-line">
             {ANALYSES.map((a) => (
               <li key={a.slug} className="border-b border-line">
-                <Link to={`/case-studies/${a.slug}`} className="analysis-card group grid gap-4 py-10 md:grid-cols-12 md:gap-8 md:px-4">
+                <Link to={`/case-studies/${a.slug}`} className="sweep group grid gap-4 px-2 py-10 md:grid-cols-12 md:gap-8 md:px-4">
                   <div className="md:col-span-4">
                     <p className="text-[0.85rem] text-muted">
                       {a.label} · {a.market}
                     </p>
-                    <h2 className="mt-3 font-heading text-[2.6rem] leading-none">{a.brand}</h2>
+                    <h2 className="mt-3 font-heading text-[clamp(2.8rem,5vw,5rem)] leading-none">{a.brand}</h2>
                     <p className="mt-2 text-sm text-ink/60">{a.owner ? `${a.owner} · ` : ''}{a.sector}</p>
                   </div>
                   <div className="md:col-span-7">

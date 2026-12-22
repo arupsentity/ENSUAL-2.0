@@ -45,7 +45,7 @@ export function ProblemExplorer({ problems }: { problems: Problem[] }) {
             tabIndex={active === i ? 0 : -1}
             onClick={() => setActive(i)}
             onKeyDown={(e) => onKey(e, i)}
-            className="problem-tab shrink-0 border border-line px-5 py-4 text-left font-heading text-[1.15rem] leading-snug transition-colors hover:border-ink lg:text-[1.3rem]"
+            className="problem-tab shrink-0 px-5 py-4 text-left font-heading text-[1.25rem] leading-snug lg:text-[1.6rem]"
           >
             {p.tab}
           </button>
@@ -61,7 +61,7 @@ export function ProblemExplorer({ problems }: { problems: Problem[] }) {
             aria-labelledby={`${base}-tab-${i}`}
             hidden={active !== i}
             tabIndex={0}
-            className="problem-panel-enter bg-cream-3 p-6 outline-offset-4 md:p-10"
+            className="problem-panel-enter rounded-[22px] bg-cream-3 p-6 outline-offset-4 md:p-10"
           >
             <p className="font-heading text-[1.7rem] leading-tight md:text-[2.2rem]">{p.symptom}</p>
             <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">

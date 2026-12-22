@@ -1,5 +1,6 @@
 import { PageHero } from '../components/ui/PageHero'
 import { Reveal } from '../components/ui/Reveal'
+import { MarkField } from '../components/motion/MarkField'
 import { LinkButton } from '../components/ui/Button'
 import { SITE } from '../data/site'
 
@@ -16,12 +17,14 @@ export default function Careers() {
       <PageHero
         title="Do the best work of your career, measured properly."
         accent="measured properly."
+        shapes={['person', 'network', 'logo']}
         intro="We hire people who care about outcomes and enjoy the discipline it takes to reach them. Open roles are published here when available."
       />
       <section className="container-x section grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <h2 className="text-h2">How we work</h2>
           <p className="mt-5 text-muted">Small senior teams, direct access to clients and a shared view of the commercial numbers behind every account.</p>
+          <MarkField shapes={['network', 'magnify', 'loop']} tone="light" className="field-block mt-8" />
         </div>
         <Reveal className="md:col-span-7 md:col-start-6">
           <p className="eyebrow text-muted" data-reveal>

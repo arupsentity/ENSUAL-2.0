@@ -9,7 +9,9 @@ The site is a Next.js app with server-rendered pages, the Smart Media Planner, a
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript.
 - **Styling:** Tailwind CSS 4, using tokens in `src/styles/global.css`.
 - **Fonts:** Bagnard for headings and Cooper Hewitt for body text. Both are self-hosted under the SIL Open Font License; see `src/fonts/`.
-- **Motion and icons:** Motion for the menu and planner transitions, and Lucide icons. Scroll reveals are CSS-only.
+- **Motion and icons:** Motion for the menu, planner and the scroll-drawn spend chart, and Lucide icons. Tickers and scroll reveals are CSS-only. `src/components/motion/` holds the rest: `CoinTrail` (the rupee that travels between `[data-coin]` stops on the homepage), `MarkField` (pieces of the Ensual mark that build the pictures in `formations.ts`), `StackCards` and `PageWipe`. `home/RateBoard` is the split-flap board. All of it stops for reduced motion.
+- **Films:** `public/media/`, original concept ads rendered from `scripts/films/films.html` with `scripts/films/render.mjs`. Product photos are Unsplash (Unsplash License).
+- **Live data:** `src/lib/live.ts` reads the newest articles from the blog (WordPress REST API, cached 30 minutes) and daily exchange rates (open.er-api.com, cached 6 hours). If either is down, that part is hidden. Keep the "Rates By Exchange Rate API" link, which the free rates require.
 - **Platform marks:** Simple Icons (CC0).
 - **Validation:** Zod and libphonenumber-js, shared by the browser and the server.
 - **PDF:** jsPDF, used to generate the planner PDF in the browser.

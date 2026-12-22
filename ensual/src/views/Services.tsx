@@ -12,6 +12,8 @@ export default function Services() {
       <PageHero
         title="Specialist work. Commercial accountability."
         accent="Commercial accountability."
+        shapes={['logo', 'bars', 'bag', 'chip']}
+        ticker={SERVICES.map((s) => s.name)}
         intro="Eleven services across performance media, commerce and technology. Each one is planned against the commercial number your business is measured on, not the platform's own metrics."
       >
         <nav aria-label="Practices" className="mt-14 flex flex-wrap gap-6 border-t border-line-dark pt-5">
@@ -30,18 +32,16 @@ export default function Services() {
                 <p className={`self-end leading-relaxed md:col-span-4 md:col-start-9 ${dark ? 'text-cream/65' : 'text-ink/65'}`}>{PILLARS[pillar].text}</p>
               </div>
               <div className={dark ? 'border-line-dark' : 'border-line'}>
-                {list.map((service, index) => (
+                {list.map((service) => (
                   <Link
                     key={service.slug}
                     to={`/services/${service.slug}`}
-                    className={`grid gap-3 border-b py-7 md:grid-cols-[4rem_minmax(14rem,.8fr)_minmax(0,1.2fr)_8rem] md:items-baseline md:gap-6 ${dark ? 'border-line-dark text-cream' : 'border-line text-ink'}`}
+                    className={`sweep grid gap-3 border-b px-2 py-8 md:grid-cols-[minmax(14rem,.9fr)_minmax(0,1.1fr)_8rem] md:items-center md:gap-8 md:px-5 ${dark ? 'border-line-dark text-cream' : 'border-line text-ink'}`}
                   >
-                    <span className={`font-mono text-xs ${dark ? 'text-cream/45' : 'text-coffee'}`}>{String(index + 1).padStart(2, '0')}</span>
                     <div>
-                      <p className={`eyebrow text-[.62rem] ${dark ? 'text-cream/45' : 'text-muted'}`}>{service.kicker}</p>
-                      <h3 className="mt-2 text-[1.55rem] font-medium tracking-[-.035em]">{service.name}</h3>
+                      <h3 className="text-h3">{service.name}</h3>
                     </div>
-                    <p className={`max-w-2xl text-sm leading-relaxed ${dark ? 'text-cream/65' : 'text-ink/65'}`}>{service.intro}</p>
+                    <p className={`max-w-2xl leading-relaxed ${dark ? 'text-cream/65' : 'text-ink/65'}`}>{service.intro}</p>
                     <span className={`text-sm underline underline-offset-4 ${dark ? 'text-cream/75' : 'text-ink/75'}`}>View service</span>
                   </Link>
                 ))}

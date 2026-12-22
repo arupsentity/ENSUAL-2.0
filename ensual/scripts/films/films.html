@@ -1,0 +1,188 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Bagnard;src:url(../../src/fonts/Bagnard-Regular.woff2)}
+@font-face{font-family:Cooper;src:url(../../src/fonts/CooperHewitt-Medium.woff2)}
+*{box-sizing:border-box;margin:0}
+body{background:#1a120d;overflow:hidden;font-family:Cooper;color:#f5ecdd}
+#stage{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.img{position:absolute;background-size:cover;background-position:center;will-change:transform}
+.h{font-family:Bagnard;letter-spacing:-.035em;line-height:.9}
+.m{overflow:hidden;display:block;white-space:nowrap;padding:.04em .06em .28em 0;margin-bottom:-.14em}
+.m>span{display:inline-block}
+.btn{display:inline-block;border-radius:99px;font-family:Cooper;white-space:nowrap}
+/* wall */
+.wall{position:absolute;left:50%;top:50%;width:2300px;height:2100px;margin:-1050px 0 0 -1000px;display:flex;gap:26px;transform:perspective(2200px) rotateX(24deg) rotateY(-14deg) rotateZ(12deg)}
+.col{width:400px;flex:none;position:relative}
+.strip{position:absolute;inset:0 0 auto 0}
+.tile{position:relative;width:400px;height:500px;margin-bottom:26px;border-radius:18px;overflow:hidden}
+.tile .h{position:absolute;left:26px;right:20px;font-size:66px}
+.tile .btn{position:absolute;left:26px;bottom:26px;padding:15px 24px 12px;font-size:20px}
+</style>
+<div id="stage"></div>
+<script>
+const Q = new URLSearchParams(location.search), FILM = Q.get('film') || 'hero'
+const stage = document.getElementById('stage')
+const U = (id, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=max&w=${w}&q=85`
+const PH = { bottle:'1608571423902-eed4a5ad8108', phones:'1505740420928-5e560c06d30e', watch:'1523275335684-37898b6baf30', bags:'1607082348824-0a96f2a4b9da', grocery:'1578916171728-46686eac8d58', warehouse:'1586528116311-ad8dd3c8310d', sofa:'1618221195710-dd6b41faaea6', rack:'1567401893414-76b7b1e5a7a5', living:'1600607687939-ce8a6c25118c' }
+const C = { ink:'#1a120d', cream:'#f5ecdd', ember:'#e07a3a', sand:'#ebdec8', yellow:'#ffc800' }
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
+const p = (t, a, b) => clamp((t - a) / (b - a))
+const out = x => 1 - Math.pow(1 - x, 4)
+const io = x => x < .5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2
+const back = x => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2)
+const lerp = (a, b, x) => a + (b - a) * x
+const el = (html, parent = stage) => { const d = document.createElement('div'); d.innerHTML = html; const n = d.firstElementChild; parent.appendChild(n); return n }
+const FILMS = {}
+
+/* ---------- hero: a wall of campaigns in motion, 16 s seamless ---------- */
+FILMS.hero = () => {
+  const ad = (o) => o
+  const T = [
+    ad({ i:'phones', bg:'#ffdb4e', drop:1, pos:'72% 50%', h:'Mute the commute.', c:C.ink, b:'Shop now', bb:C.ink, bc:C.yellow }),
+    ad({ bg:C.ember, h:'Back in stock.<br>Not for long.', c:C.ink, b:'Get yours', bb:C.ink, bc:C.cream }),
+    ad({ i:'bottle', pos:'50% 60%', h:'Skin first.', c:C.ink, b:'See the range', bb:C.ink, bc:C.cream }),
+    ad({ i:'grocery', h:'Home before the kettle boils.', c:C.cream, sh:1, b:'Order now', bb:C.ember, bc:C.ink }),
+    ad({ i:'sofa', h:'Sit. Stay.', c:C.cream, sh:1, b:'Book a visit', bb:C.cream, bc:C.ink }),
+    ad({ bg:C.cream, h:'Your demo is 12 minutes. We timed it.', c:C.ink, b:'Book a demo', bb:C.ember, bc:C.ink }),
+    ad({ i:'watch', pos:'50% 50%', h:'On time. Always.', c:C.ink, b:'Pre-order', bb:C.ink, bc:C.cream }),
+    ad({ i:'bags', h:'The sale you waited for.', c:C.cream, low:1, b:'Shop the sale', bb:C.ember, bc:C.ink }),
+    ad({ i:'warehouse', h:'Packed by noon.', c:C.cream, sh:1, b:'Track it', bb:C.cream, bc:C.ink }),
+    ad({ i:'rack', h:'New drop. Friday.', c:C.cream, sh:1, b:'Join the list', bb:C.ember, bc:C.ink }),
+    ad({ bg:'#70513d', h:'Second cup is on us.', c:C.cream, b:'Claim it', bb:C.cream, bc:C.ink }),
+    ad({ i:'living', h:'Move in by May.', c:C.ink, b:'See floor plans', bb:C.ink, bc:C.cream }),
+  ]
+  const order = [[4,1,8,2],[0,5,3,10],[2,7,1,6],[9,0,11,1],[3,6,5,7]]
+  const wall = el('<div class="wall"></div>')
+  const cols = order.map((o) => {
+    const c = el('<div class="col"><div class="strip"></div></div>', wall).firstElementChild
+    const tiles = []
+    for (let r = 0; r < 3; r++) o.forEach((k) => {
+      const a = T[k]
+      const n = el(`<div class="tile" style="background:${a.bg || '#333'};color:${a.c}">${a.i ? `<div class="img" style="inset:${a.drop ? '120px 0 -60px 0;-webkit-mask:linear-gradient(transparent,#000 22%)' : '0'};background-image:url(${U(PH[a.i], 900)});background-position:${a.pos || '50% 50%'}"></div>` : ''}${a.sh ? '<div class="abs" style="inset:0;background:linear-gradient(#1a120dcc,#1a120d22 60%,#1a120d99)"></div>' : ''}<div class="h" style="${a.low ? 'top:190px' : 'top:28px'}">${a.h.split('<br>').map(l => l).join('<br>')}</div><span class="btn" style="background:${a.bb};color:${a.bc}">${a.b}</span></div>`, c)
+      tiles.push([n.querySelector('.img'), n.querySelector('.btn'), k])
+    })
+    return { c, tiles }
+  })
+  const L = 526 * 4
+  return { w:1600, h:900, dur:16, seek(t) {
+    const q = t / 16
+    cols.forEach(({ c, tiles }, i) => {
+      const f = (q + i * .137) % 1
+      const y = i % 2 ? -L + f * L : -f * L
+      c.style.transform = `translateY(${y - (i % 2 ? 0 : 0)}px)`
+      tiles.forEach(([im, b, k]) => {
+        const s = Math.sin((q * 2 + k * .17) * Math.PI * 2)
+        if (im) im.style.transform = `scale(${1.14 + .1 * s}) translateX(${s * 2}%)`
+        const u = (q * 4 + k * .23) % 1
+        const press = u < .12 ? Math.sin(u / .12 * Math.PI) : 0
+        b.style.transform = `scale(${1 - press * .12})`
+      })
+    })
+  } }
+}
+
+/* helpers for the vertical films */
+const lines = (parent, css, arr) => {
+  const n = el(`<div class="abs h" style="${css}">${arr.map(a => `<span class="m"><span>${a}</span></span>`).join('')}</div>`, parent)
+  return [...n.querySelectorAll('.m>span')]
+}
+const rise = (els, t, a, o = 99, st = .09, d = .55) => els.forEach((e, i) => {
+  const x = out(p(t, a + i * st, a + i * st + d)), y = io(p(t, o + i * .04, o + .4 + i * .04))
+  e.style.transform = `translateY(${(1 - x) * 145 - y * 145}%) rotate(${(1 - x) * 5}deg)`; e.style.visibility = x < .06 || y > .94 ? 'hidden' : 'visible'
+})
+const scene = (bg) => el(`<div class="abs" style="inset:0;overflow:hidden;background:${bg}"></div>`)
+const vis = (n, on) => n.style.visibility = on ? 'visible' : 'hidden'
+
+/* ---------- product launch ---------- */
+FILMS.launch = () => {
+  const a = scene('#ffdb4e'), b = scene('#ffdb4e'), c = scene(C.ink)
+  const im = (par) => el(`<div class="img" style="left:-500px;top:-150px;width:1800px;height:1200px;-webkit-mask:linear-gradient(transparent 2%,#000 16%);background-image:url(${U(PH.phones, 2000)})"></div>`, par)
+  const i1 = im(a), i2 = im(b)
+  const w1 = lines(a, `left:44px;top:36px;font-size:140px;color:${C.ink}`, ['Mute the'])
+  const w2 = lines(a, `left:44px;top:166px;font-size:140px;color:${C.ink}`, ['commute.'])
+  const w3 = lines(b, `left:44px;top:36px;font-size:122px;color:${C.ink}`, ['40 hours.', 'One charge.'])
+  const e1 = lines(c, `left:44px;top:60px;font-size:158px;color:${C.yellow}`, ['Hear', 'what you', 'missed.'])
+  const btn = el(`<span class="btn abs" style="left:44px;bottom:60px;background:${C.yellow};color:${C.ink};font-size:40px;padding:32px 50px 26px">Shop the launch</span>`, c)
+  const wipe = el(`<div class="abs" style="left:-20%;width:140%;height:130%;background:${C.ember}"></div>`)
+  return { w:720, h:900, dur:8, seek(t) {
+    vis(a, t < 2.8); vis(b, t >= 2.8 && t < 5.5); vis(c, t >= 5.5)
+    const z = out(p(t, 0, 2.8))
+    i1.style.transform = `translate(${lerp(-330, -40, z)}px,${lerp(600, 290, z)}px) scale(${lerp(2.1, 1.0, z)}) rotate(${lerp(-14, 0, z)}deg)`
+    const y = p(t, 2.8, 5.5)
+    i2.style.transform = `translate(${lerp(-260, -180, y)}px,${lerp(520, 400, y)}px) scale(${lerp(1.55, 1.32, out(y))}) rotate(${lerp(12, 4, y)}deg)`
+    rise(w1, t, .15, 2.35); rise(w2, t, .5, 2.4); rise(w3, t, 3.05, 5.05)
+    rise(e1, t, 5.65, 7.55)
+    const bb = back(p(t, 6.1, 6.6)), pr = Math.sin(p(t, 6.95, 7.25) * Math.PI)
+    btn.style.transform = `scale(${Math.max(0, bb) * (1 - pr * .1) * (1 - io(p(t, 7.55, 7.9)))})`
+    const s = (m) => { const x = p(t, m - .32, m + .32); return x > 0 && x < 1 ? lerp(115, -145, x < .5 ? io(x) : io(x)) : 200 }
+    wipe.style.transform = `translateY(${Math.min(s(2.8), s(5.5)) > 150 ? 200 : Math.min(s(2.8), s(5.5))}%) rotate(-6deg)`
+    if (t > 7.7) { const x = io(p(t, 7.7, 8)); vis(a, true); a.style.zIndex = 5; a.style.clipPath = `inset(${(1 - x) * 100}% 0 0 0)`; i1.style.transform = 'translate(-330px,600px) scale(2.1) rotate(-14deg)'; w1.concat(w2).forEach(e => e.style.transform = 'translateY(130%)') }
+    else { a.style.zIndex = 0; a.style.clipPath = 'none' }
+  } }
+}
+
+/* ---------- D2C skincare ---------- */
+FILMS.beauty = () => {
+  const a = scene('#c9c5bb')
+  const im = el(`<div class="img" style="left:-90px;top:-120px;width:900px;height:1140px;background-image:url(${U(PH.bottle, 1800)});background-position:50% 60%"></div>`, a)
+  const sh = el(`<div class="abs" style="inset:-60%;background:repeating-linear-gradient(68deg,#1a120d2e 0 70px,transparent 110px 210px);filter:blur(16px)"></div>`, a)
+  const w1 = lines(a, `left:40px;top:44px;font-size:112px;color:${C.ink}`, ['Seven things.'])
+  const w2 = lines(a, `left:40px;top:44px;font-size:112px;color:${C.ink}`, ['Nothing else.'])
+  const panel = el(`<div class="abs" style="inset:0;background:${C.ember};overflow:hidden"></div>`)
+  const list = lines(panel, `left:40px;top:40px;font-size:104px;line-height:.98;color:${C.ink}`, ['Squalane', 'Ceramide', 'Peptides', 'Oat', 'Aloe', 'Zinc', 'Water'])
+  const btn = el(`<span class="btn abs" style="left:40px;bottom:52px;background:${C.ink};color:${C.cream};font-size:38px;padding:30px 46px 24px">Read the label</span>`)
+  return { w:720, h:900, dur:8, seek(t) {
+    const q = t / 8, s = Math.sin(q * Math.PI * 2), k = Math.cos(q * Math.PI * 2)
+    im.style.transform = `scale(${1.32 - .2 * k}) translate(${s * 10}px,${40 + k * 20}px) rotate(${s * 2.2}deg)`
+    sh.style.transform = `translate(${s * 130}px,${k * 60}px) rotate(${s * 4}deg)`
+    rise(w1, t, .2, 2.3); rise(w2, t, 5.5, 7.5)
+    const inn = io(p(t, 2.5, 3.1)), o = io(p(t, 4.9, 5.5))
+    panel.style.clipPath = `inset(${(1 - inn) * 100}% 0 ${o * 100}% 0)`
+    rise(list, t, 2.8, 99, .13, .45)
+    const bb = Math.max(0, back(p(t, 6.0, 6.45))) * (1 - .1 * Math.sin(p(t, 6.8, 7.1) * Math.PI)) * (1 - io(p(t, 7.5, 7.85)))
+    btn.style.transform = `scale(${bb})`
+  } }
+}
+
+/* ---------- quick commerce ---------- */
+FILMS.quick = () => {
+  const a = scene(C.ink), c = scene(C.cream)
+  const im = [0, 1, 2].map(() => el(`<div class="img" style="left:-240px;top:-60px;width:1200px;height:1020px;background-image:url(${U(PH.grocery, 1800)});transform-origin:50% 47%"></div>`, a))
+  el(`<div class="abs" style="inset:0;background:linear-gradient(#1a120dd9,#1a120d55 45%,#1a120dd9)"></div>`, a)
+  const w1 = lines(a, `left:40px;top:44px;font-size:196px`, ['Out of', 'milk?'])
+  const w2 = lines(a, `left:40px;top:44px;font-size:172px;color:${C.ember}`, ['Again?'])
+  const svg = el(`<svg class="abs" style="inset:0" width="720" height="900"><g fill="${C.sand}">${[[-40,-60,230,250],[240,-60,250,250],[540,-60,260,250],[-40,240,230,210],[240,240,250,210],[540,240,260,210],[-40,500,230,190],[240,500,250,190],[540,500,260,190]].map(r => `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="14"/>`).join('')}</g><path id="r" d="M110 215 H515 V475 H215 V600" fill="none" stroke="${C.ember}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="215" r="24" fill="${C.ink}"/><circle id="d" r="32" fill="${C.ink}" stroke="${C.cream}" stroke-width="9"/><g id="pin"><path d="M215 640c-52-62-74-92-74-128a74 74 0 0 1 148 0c0 36-22 66-74 128z" fill="${C.ink}"/><circle cx="215" cy="510" r="27" fill="${C.cream}"/></g></svg>`, c)
+  const r = svg.querySelector('#r'), d = svg.querySelector('#d'), pin = svg.querySelector('#pin'), len = r.getTotalLength()
+  const foot = el(`<div class="abs" style="left:0;right:0;bottom:0;height:270px;background:${C.ember}"></div>`, c)
+  const w3 = lines(foot, `left:40px;top:32px;font-size:118px;color:${C.ink}`, ['On its way.'])
+  const w4 = lines(foot, `left:40px;top:32px;font-size:118px;color:${C.ink}`, ['At the door.'])
+  const sub = el(`<div class="abs" style="left:46px;bottom:36px;font-size:36px;color:${C.ink}"></div>`, foot)
+  return { w:720, h:900, dur:8, seek(t) {
+    im.forEach((n, i) => { const f = ((t / 8 * 4) + i / 3) % 1; n.style.transform = `scale(${Math.pow(2.6, f)})`; n.style.opacity = Math.min(1, f * 5) ; n.style.zIndex = 0; n.dataset.f = f })
+    im.slice().sort((x, y) => y.dataset.f - x.dataset.f).forEach((n, i) => { n.style.order = i; a.insertBefore(n, a.children[i]) })
+    const big = im.slice().sort((x, y) => y.dataset.f - x.dataset.f)[0]; big.style.opacity = 1
+    rise(w1, t, .2, 1.75); rise(w2, t, 2.05, 3.1)
+    const x = io(p(t, 3.0, 3.6)), o = io(p(t, 7.4, 8))
+    c.style.clipPath = `inset(${(1 - x) * 100}% 0 ${o * 100}% 0)`
+    const g = io(p(t, 3.8, 6.1)); r.style.strokeDasharray = len; r.style.strokeDashoffset = len * (1 - g)
+    const pt = r.getPointAtLength(len * g); d.setAttribute('cx', pt.x); d.setAttribute('cy', pt.y)
+    const pp = Math.max(0, back(p(t, 5.9, 6.35))); pin.setAttribute('transform', `translate(215 640) scale(${pp}) translate(-215 -640)`)
+    rise(w3, t, 3.5, 5.8); rise(w4, t, 6.1)
+    sub.textContent = t < 6.1 ? `${Math.max(1, Math.ceil(9 * (1 - g)))} min away` : 'Milk, bread, one kettle to boil'
+  } }
+}
+
+const film = FILMS[FILM]()
+document.body.style.width = film.w + 'px'; document.body.style.height = film.h + 'px'
+window.film = { w: film.w, h: film.h, dur: film.dur }
+window.seek = film.seek
+window.ready = (async () => {
+  await Promise.all([document.fonts.load('20px Bagnard'), document.fonts.load('20px Cooper')])
+  const urls = new Set([...document.querySelectorAll('.img')].map(n => n.style.backgroundImage.slice(5, -2)))
+  await Promise.all([...urls].map(u => { const i = new Image(); i.src = u; return i.decode() }))
+  film.seek(0)
+})()
+if (Q.has('play')) { const s = performance.now(); (function f(n) { film.seek(((n - s) / 1000) % film.dur); requestAnimationFrame(f) })(s) }
+</script>

@@ -175,6 +175,7 @@ export default function MediaPlanner() {
       <PageHero
         title="Build a media plan before you spend the budget."
         accent="before you spend the budget."
+        shapes={['rupee', 'pie', 'funnel', 'bars']}
         intro="Tell us about the business, the objective, the platforms you are considering and the investment. The planner turns it into an indicative plan with budget split, funnel and campaign structure that you can download as a PDF."
       />
 

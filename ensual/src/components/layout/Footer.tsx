@@ -2,6 +2,7 @@ import { Link } from '../../lib/router'
 import { Symbol } from '../brand/Logo'
 import { SITE } from '../../data/site'
 import { SERVICES } from '../../data/services'
+import { Ticker, TickerNode } from '../motion/Ticker'
 
 const COLS: { title: string; links: { label: string; to: string }[] }[] = [
   {
@@ -33,6 +34,18 @@ export function Footer() {
 
   return (
     <footer className="dark-surface no-print bg-ink text-cream">
+      <div className="ticker-band" aria-hidden="true">
+        <Ticker seconds={44}>
+          {[0, 1, 2].map((n) => (
+            <span key={n} className="contents">
+              <span className="ticker-word">{SITE.tagline}</span>
+              <TickerNode />
+              <span className="ticker-word">{SITE.markets[n]}</span>
+              <TickerNode />
+            </span>
+          ))}
+        </Ticker>
+      </div>
       <div className="container-x pt-20 md:pt-28">
         <div className="grid gap-14 border-b border-line-dark pb-16 lg:grid-cols-12">
           <div className="lg:col-span-4">

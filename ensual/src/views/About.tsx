@@ -2,6 +2,10 @@ import Image from 'next/image'
 import { SITE } from '../data/site'
 import { visibleLeadership } from '../data/people'
 import { CtaBand } from '../components/ui/Cta'
+import { Stage } from '../components/ui/Stage'
+import { RiseTitle } from '../components/motion/Words'
+import { StackCards } from '../components/motion/StackCards'
+import { MarkField } from '../components/motion/MarkField'
 
 const CHAIN = [
   { title: 'Marketing investment', text: 'What you spend across media, marketplaces, content and tools.' },
@@ -29,19 +33,17 @@ export default function About() {
   const team = visibleLeadership()
   return (
     <>
-      <section className="dark-surface on-dark">
-        <div className="container-x pb-16 pt-36 md:pb-24 md:pt-44">
-          <h1 className="max-w-[16ch] text-h1">We work on the gap between spend and revenue.</h1>
-          <div className="mt-12 grid gap-10 border-t border-line-dark pt-10 lg:grid-cols-12">
-            <p className="text-lead text-cream/75 lg:col-span-7">
-              Ensual is a growth agency for brands in India, the UAE and the Middle East. Since {SITE.founded} we have helped businesses understand what is holding their growth back, where their marketing investment underperforms and what to change to grow revenue profitably.
-            </p>
-            <p className="font-mono text-cream/60 lg:col-span-4 lg:col-start-9">
-              {SITE.positioning}. {SITE.tagline}.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Stage shapes={['gap', 'logo', 'network']}>
+        <h1 className="stage-title">
+          <RiseTitle text="We work on the gap between spend and revenue." accent="spend and revenue." />
+        </h1>
+        <p className="hero-fade stage-intro" style={{ animationDelay: '0.45s' }}>
+          Ensual is a growth agency for brands in India, the UAE and the Middle East. Since {SITE.founded} we have helped businesses understand what is holding their growth back, where their marketing investment underperforms and what to change to grow revenue profitably.
+        </p>
+        <p className="hero-fade mt-8 text-cream/75" style={{ animationDelay: '0.6s' }}>
+          {SITE.positioning}. {SITE.tagline}.
+        </p>
+      </Stage>
 
       <section className="section">
         <div className="container-x grid gap-14 lg:grid-cols-12">
@@ -52,6 +54,7 @@ export default function About() {
             <p className="mt-6 text-lead text-ink/70">
               Most agencies manage one link in this chain. Problems usually sit between the links, which is why we look at all of them before deciding where to invest.
             </p>
+            <MarkField shapes={['loop', 'rupee']} tone="light" className="field-block mt-10" />
           </div>
           <ol className="lg:col-span-6 lg:col-start-7">
             {CHAIN.map((c, i) => (
@@ -70,16 +73,7 @@ export default function About() {
           <h2 className="max-w-3xl text-h2" data-reveal-css>
             How we work
           </h2>
-          <ul className="mt-14 grid gap-px bg-line md:grid-cols-2">
-            {PRINCIPLES.map((p) => (
-              <li key={p.title} className="bg-cream-2 p-0 md:p-2">
-                <div className="bg-cream p-7 md:p-9">
-                  <p className="font-heading text-[1.7rem] leading-tight">{p.title}</p>
-                  <p className="mt-3 text-ink/70">{p.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <StackCards items={PRINCIPLES} shapes={['magnify', 'rupee', 'funnel', 'bubble']} />
         </div>
       </section>
 

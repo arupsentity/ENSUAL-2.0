@@ -8,6 +8,11 @@ import { PlatformMark } from '../components/ui/PlatformMark'
 import { PLATFORMS } from '../data/platforms'
 import { ServiceModule } from '../components/services/ServiceModule'
 import { DarkHeader } from '../components/layout/tone'
+import { Stage } from '../components/ui/Stage'
+import { MarkField } from '../components/motion/MarkField'
+import { SERVICE_SHAPES } from '../components/motion/formations'
+import { LitText, RiseTitle } from '../components/motion/Words'
+import { StackCards } from '../components/motion/StackCards'
 
 /** Service page: problem, audience, scope, demonstration, method, measurement, FAQs and enquiry. */
 export default function ServicePage({ s }: { s: Service }) {
@@ -20,8 +25,7 @@ export default function ServicePage({ s }: { s: Service }) {
     <>
       <DarkHeader />
       {/* Hero */}
-      <section className="dark-surface on-dark relative overflow-hidden">
-        <div className="container-x pb-16 pt-36 md:pb-24 md:pt-44">
+      <Stage shapes={SERVICE_SHAPES[s.slug]} ticker={s.capabilities.map((x) => x.title)}>
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap gap-2 text-[0.85rem] text-cream/60">
               <li>
@@ -41,11 +45,12 @@ export default function ServicePage({ s }: { s: Service }) {
               </li>
             </ol>
           </nav>
-          <p className="mt-10 font-mono text-[0.95rem] text-ember">{s.name}</p>
-          <h1 className="mt-4 max-w-[17ch] text-h1">{s.headline}</h1>
-          <div className="mt-12 grid gap-10 border-t border-line-dark pt-10 lg:grid-cols-12">
-            <p className="text-lead text-cream/75 lg:col-span-7">{s.intro}</p>
-            <div className="flex flex-wrap content-start gap-3 lg:col-span-5 lg:justify-end">
+          <h1 className="stage-title mt-8">
+            <RiseTitle text={s.headline} />
+          </h1>
+          <div className="hero-fade" style={{ animationDelay: '0.45s' }}>
+            <p className="stage-intro">{s.intro}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
               <LinkButton to={`/contact?service=${s.slug}`} variant="ember">
                 Discuss {s.name}
               </LinkButton>
@@ -54,8 +59,7 @@ export default function ServicePage({ s }: { s: Service }) {
               </LinkButton>
             </div>
           </div>
-        </div>
-      </section>
+      </Stage>
 
       {/* The business problem */}
       {c && (
@@ -64,19 +68,19 @@ export default function ServicePage({ s }: { s: Service }) {
             <h2 className="text-h2 lg:col-span-6" data-reveal-css>
               {c.problem.title}
             </h2>
-            <div className="space-y-5 text-[1.1rem] leading-relaxed text-ink/80 lg:col-span-5 lg:col-start-8" data-reveal-css>
+            <div className="space-y-5 text-[1.1rem] leading-relaxed text-ink/80 lg:col-span-5 lg:col-start-8">
               {c.problem.body.map((p) => (
-                <p key={p}>{p}</p>
+                <LitText key={p} text={p} />
               ))}
             </div>
           </div>
           <div className="container-x mt-20">
             <h3 className="eyebrow text-muted">Who this is for</h3>
-            <ul className="mt-6 grid border-t border-line md:grid-cols-3">
+            <ul className="fields">
               {c.whoFor.map((w) => (
-                <li key={w.title} className="border-b border-line py-8 md:border-b-0 md:pr-8 md:[&+li]:border-l md:[&+li]:pl-8" data-reveal-css>
+                <li key={w.title} data-reveal-css>
                   <p className="font-heading text-[1.45rem] leading-tight">{w.title}</p>
-                  <p className="mt-3 text-ink/70">{w.text}</p>
+                  <p className="mt-3">{w.text}</p>
                 </li>
               ))}
             </ul>
@@ -95,8 +99,8 @@ export default function ServicePage({ s }: { s: Service }) {
           </div>
           <ul className="mt-14 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3">
             {s.capabilities.map((cap) => (
-              <li key={cap.title} className="border-b border-line py-7 sm:pr-8">
-                <p className="font-mono text-[1.02rem]">{cap.title}</p>
+              <li key={cap.title} className="sweep border-b border-line px-5 py-8">
+                <p className="font-heading text-[1.6rem] leading-tight">{cap.title}</p>
                 <p className="mt-2 text-ink/70">{cap.text}</p>
               </li>
             ))}
@@ -121,15 +125,7 @@ export default function ServicePage({ s }: { s: Service }) {
           <h2 className="max-w-3xl text-h2" data-reveal-css>
             How the engagement works
           </h2>
-          <ol className="mt-14 grid gap-px bg-line-dark md:grid-cols-2 lg:grid-cols-4">
-            {s.method.map((m, i) => (
-              <li key={m.title} className="bg-ink p-7" data-reveal-css>
-                <p className="text-sm text-cream/50">Step {i + 1}</p>
-                <p className="mt-6 font-heading text-[1.8rem]">{m.title}</p>
-                <p className="mt-3 text-cream/70">{m.text}</p>
-              </li>
-            ))}
-          </ol>
+          <StackCards items={s.method} shapes={['magnify', 'funnel', 'bolt', 'loop']} step />
         </div>
       </section>
 
@@ -181,11 +177,11 @@ export default function ServicePage({ s }: { s: Service }) {
         <section className="section-tight">
           <div className="container-x">
             <h2 className="text-h3">Platforms involved</h2>
-            <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-5">
+            <ul className="platform-grid mt-8">
               {s.platforms.map((p) => (
-                <li key={p}>
+                <li key={p} className="platform-tile sweep">
                   {['marketplace-management', 'quick-commerce', 'retail-media', 'performance-marketing'].includes(s.slug) ? (
-                    <span className="text-[1rem] text-ink/80">{PLATFORMS[p]?.name ?? p.charAt(0).toUpperCase() + p.slice(1)}</span>
+                    <span className="font-heading text-[1.7rem] leading-none">{PLATFORMS[p]?.name ?? p.charAt(0).toUpperCase() + p.slice(1)}</span>
                   ) : (
                     <PlatformMark id={p} className="h-6 w-6" showName />
                   )}
@@ -213,22 +209,24 @@ export default function ServicePage({ s }: { s: Service }) {
         <div className="container-x grid gap-10 md:grid-cols-2">
           <div>
             <p className="eyebrow text-muted">Related services</p>
-            <ul className="mt-5 space-y-2">
+            <ul className="mt-5 border-b border-line">
               {siblings.slice(0, 4).map((x) => (
                 <li key={x.slug}>
-                  <Link to={`/services/${x.slug}`} className="link-underline font-heading text-[1.4rem]">
+                  <Link to={`/services/${x.slug}`} className="sweep flex items-center justify-between gap-4 border-t border-line px-4 py-4 font-heading text-[1.6rem] leading-tight">
                     {x.name}
+                    <span aria-hidden>→</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="md:text-right">
-            <p className="eyebrow text-muted">Next service</p>
-            <Link to={`/services/${next.slug}`} className="mt-5 inline-block font-heading text-h3 link-underline">
-              {next.name} <span aria-hidden>→</span>
-            </Link>
-          </div>
+          <Link to={`/services/${next.slug}`} className="next-service dark-surface">
+            <span className="relative z-10">
+              <span className="block">Next service</span>
+              <span className="mt-2 block font-heading text-h3">{next.name}</span>
+            </span>
+            <MarkField shapes={[SERVICE_SHAPES[next.slug][0]]} />
+          </Link>
         </div>
       </section>
 

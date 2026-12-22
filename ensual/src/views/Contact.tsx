@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Field, Honeypot } from '../components/ui/Field'
 import { Button } from '../components/ui/Button'
-import { AnimatedSymbol } from '../components/brand/Preloader'
+import { MarkField } from '../components/motion/MarkField'
 import { SITE } from '../data/site'
 import { getService } from '../data/services'
 import { contactSchema, fieldErrors, INDUSTRY_OPTIONS, INVESTMENT_OPTIONS, SERVICE_OPTIONS } from '../lib/validation'
@@ -94,9 +94,7 @@ export default function Contact({ initialService }: { initialService?: string })
             Share what is not working, from rising acquisition costs to weak conversion or marketplace profit. We review every enquiry personally and reply within one business day.
           </p>
         </div>
-        <div aria-hidden className="pointer-events-none absolute -right-16 bottom-40 opacity-[0.07]">
-          <AnimatedSymbol className="h-72 w-auto text-cream" />
-        </div>
+        <MarkField shapes={['bubble', 'phone', 'question']} className="contact-field" />
         <dl className="relative mt-16 grid gap-8 border-t border-line-dark pt-8 sm:grid-cols-2">
           <div>
             <dt className="eyebrow text-cream/45">Phone</dt>
