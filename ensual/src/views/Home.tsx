@@ -1,4 +1,3 @@
-import { Fragment } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from '../lib/router'
 import { SITE } from '../data/site'
@@ -17,7 +16,6 @@ import { SpendRevenue } from '../components/home/SpendRevenue'
 import { CampaignFilms } from '../components/home/CampaignFilms'
 import { ProfitCheck } from '../components/home/ProfitCheck'
 import { LatestPosts } from '../components/home/LatestPosts'
-import { Ticker, TickerNode } from '../components/motion/Ticker'
 import { getPosts, getRates } from '../lib/live'
 import { ProblemExplorer } from '../components/home/ProblemExplorer'
 import { PlatformShowcase } from '../components/home/PlatformShowcase'
@@ -43,21 +41,9 @@ export default async function Home() {
 
   return (
     <>
-      {/* 1. Hero, services ticker and the live board */}
+      {/* 1. Hero and the live board */}
       <CoinTrail />
       <Hero />
-      <div className="ticker-band">
-        <Ticker seconds={46}>
-          {SERVICES.map((x) => (
-            <Fragment key={x.slug}>
-              <Link to={`/services/${x.slug}`} className="ticker-word">
-                {x.name}
-              </Link>
-              <TickerNode />
-            </Fragment>
-          ))}
-        </Ticker>
-      </div>
       <RateBoard rates={rates} />
 
       <SpendRevenue />
