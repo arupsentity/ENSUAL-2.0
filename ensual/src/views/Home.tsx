@@ -19,6 +19,7 @@ import { LatestPosts } from '../components/home/LatestPosts'
 import { getPosts, getRates } from '../lib/live'
 import { ProblemExplorer } from '../components/home/ProblemExplorer'
 import { PlatformShowcase } from '../components/home/PlatformShowcase'
+import { Ticker } from '../components/motion/Ticker'
 
 // Set to true to restore the homepage founder card.
 const SHOW_HOME_FOUNDER = false
